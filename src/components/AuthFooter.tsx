@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Users, Heart } from "lucide-react";
+import { ContactRequestForm } from "@/components/ContactRequestForm";
 
 interface AuthFooterProps {
   mode?: "teacher" | "parent";
@@ -28,7 +29,6 @@ export const AuthFooter = ({ mode = "teacher" }: AuthFooterProps) => {
 
   const offerSections = t('authFooter.offerDialog.sections', { returnObjects: true }) as Section[];
   const privacySections = t('authFooter.privacyDialog.sections', { returnObjects: true }) as Section[];
-  const contactsSections = t('authFooter.contactsDialog.sections', { returnObjects: true }) as Section[];
 
   return (
     <>
@@ -142,16 +142,7 @@ export const AuthFooter = ({ mode = "teacher" }: AuthFooterProps) => {
               {t('authFooter.contactsDialog.description')}
             </DialogDescription>
           </DialogHeader>
-          <div className="space-y-4">
-            {contactsSections.map((section, index) => (
-              <section key={index}>
-                <h3 className="font-semibold mb-2">{section.title}</h3>
-                <div className="text-sm text-muted-foreground whitespace-pre-line">
-                  {section.text}
-                </div>
-              </section>
-            ))}
-          </div>
+          <ContactRequestForm />
         </DialogContent>
       </Dialog>
     </>

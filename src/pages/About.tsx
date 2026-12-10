@@ -32,10 +32,8 @@ const values = [
 ];
 
 const milestones = [
-  { year: "2023", text: "Запуск платформы и первые пилотные организации" },
-  { year: "2024", text: "Подключение ППМС-центров Москвы, модуль для родителей" },
-  { year: "2025", text: "Интеграция с ЕКИС, журнал занятий, онлайн-запись" },
-  { year: "2026", text: "Игровая для детей, расширение на регионы РФ" },
+  { year: "2024", text: "Создан первый прототип universum. Идея и прототип представлены в Московском инновационном кластере." },
+  { year: "2026", text: "universum. вошёл в топ-100 проектов конкурса КИВО 2026 — Конкурса инноваций в образовании." },
 ];
 
 export default function About() {
@@ -52,7 +50,6 @@ export default function About() {
         url: "https://unvrsm.ru",
         logo: "https://unvrsm.ru/og-image.png",
         description: "Платформа для комплексной поддержки и развития детей",
-        foundingDate: "2023",
         address: {
           "@type": "PostalAddress",
           addressCountry: "RU",
@@ -126,6 +123,24 @@ export default function About() {
           </div>
         </section>
 
+        <section className="py-16 px-4">
+          <div className="container mx-auto max-w-4xl space-y-5">
+            <h2 className="text-2xl md:text-3xl font-bold">Почему появился universum.</h2>
+            <p className="text-muted-foreground leading-relaxed">Образование становится цифровым, но информация о ребёнке часто остаётся разрозненной: часть — у родителей, часть — у педагогов, психолога или логопеда. Чтобы понять общую картину и договориться о помощи, приходится собирать документы и повторять одни и те же вопросы.</p>
+            <p className="text-muted-foreground leading-relaxed">Психологической службе нужны простые инструменты, которые не добавляют бумажной работы. Так возникла идея единого пространства, где родители, педагоги и специалисты могут действовать согласованно — каждый в пределах своего доступа.</p>
+            <p className="text-muted-foreground leading-relaxed">universum. объединяет ключевые сервисы вокруг карточки ребёнка, чтобы поддержка учитывала его потребности, а история сопровождения не терялась между отдельными этапами работы. Первый прототип создан в 2024 году.</p>
+          </div>
+        </section>
+
+        <section className="py-16 px-4 bg-muted/30">
+          <div className="container mx-auto max-w-4xl space-y-4">
+            <h2 className="text-2xl md:text-3xl font-bold">Автор проекта</h2>
+            <h3 className="text-xl font-semibold">Загладин Василий Сергеевич</h3>
+            <p className="text-muted-foreground leading-relaxed">15 лет работы в системе психологической службы Москвы. Три проекта автора получили статус городских информационных систем.</p>
+            <p className="text-muted-foreground leading-relaxed">В основе universum. — опыт практической работы службы и стремление помочь специалистам больше времени уделять детям, а не переносу данных между документами.</p>
+          </div>
+        </section>
+
         {/* Values */}
         <section className="py-16 px-4">
           <div className="container mx-auto max-w-5xl">
@@ -147,6 +162,9 @@ export default function About() {
                 </Card>
               ))}
             </div>
+            <Button asChild variant="link" className="mt-6 px-0">
+              <Link to="/blog/universum-top-100-kivo-2026">Новость о топ-100 КИВО 2026 <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            </Button>
           </div>
         </section>
 

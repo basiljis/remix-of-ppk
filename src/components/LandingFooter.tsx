@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Mail, Phone, FileText, Rss, BookOpen } from "lucide-react";
+import { Phone, FileText, Rss, BookOpen } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { ContactRequestForm } from "@/components/ContactRequestForm";
 import brandLogo from "@/assets/brand-logo.png";
 
 export default function LandingFooter() {
@@ -42,10 +45,7 @@ export default function LandingFooter() {
           <div>
             <h3 className="font-medium mb-4 text-base">{t("footer.contacts")}</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 flex-shrink-0" />
-                info@profilaktika.site
-              </li>
+              <li><Dialog><DialogTrigger asChild><Button variant="outline" size="sm">Написать нам</Button></DialogTrigger><DialogContent className="max-h-[85vh] overflow-y-auto"><DialogHeader><DialogTitle>Обращение в universum.</DialogTitle><DialogDescription>Задайте вопрос команде проекта</DialogDescription></DialogHeader><ContactRequestForm /></DialogContent></Dialog></li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 flex-shrink-0" />
                 {t("footer.workHours")}

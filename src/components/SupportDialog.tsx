@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Button } from "@/components/ui/button";
 import { HelpCircle, Mail, Clock, MessageCircle } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { ContactRequestForm } from "@/components/ContactRequestForm";
 
 interface HelpItem {
   label: string;
@@ -14,7 +15,6 @@ export const SupportDialog = () => {
   const helpItems = t('supportDialog.helpWith.items', { returnObjects: true }) as string[];
 
   const contacts: HelpItem[] = [
-    { label: t('supportDialog.email.label'), value: t('supportDialog.email.value') },
     { label: t('supportDialog.hours.label'), value: t('supportDialog.hours.value') },
     { label: t('supportDialog.chat.label'), value: t('supportDialog.chat.value') },
   ];
@@ -44,24 +44,19 @@ export const SupportDialog = () => {
               
               <div className="space-y-3">
                 {contacts.map((contact, index) => {
-                  const Icon = index === 0 ? Mail : index === 1 ? Clock : MessageCircle;
+                  const Icon = index === 0 ? Clock : MessageCircle;
                   return (
                     <div key={index} className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
                       <Icon className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
                       <div>
                         <div className="font-medium text-foreground">{contact.label}</div>
-                        {index === 0 ? (
-                          <a href={`mailto:${contact.value}`} className="text-primary hover:underline">
-                            {contact.value}
-                          </a>
-                        ) : (
-                          <div className="text-muted-foreground">{contact.value}</div>
-                        )}
+                        <div className="text-muted-foreground">{contact.value}</div>
                       </div>
                     </div>
                   );
                 })}
               </div>
+              <div className="mt-6"><ContactRequestForm /></div>
             </section>
 
             <section>

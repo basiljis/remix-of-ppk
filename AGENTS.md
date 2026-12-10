@@ -1,1 +1,4 @@
 - New public guides: add an entry to src/data/extraGuides.ts (rendered by /guides/:slug) and to scripts/generate-sitemap.ts — keeps guides data-driven and listed in the blog.
+- Keep contact submissions behind the validated submit_contact_request RPC; only administrators read contact_requests, so public visitors cannot read other messages.
+- Manual signup organizations are created unpublished through create_registration_organization and always use pending access requests; typing a name must not grant organization access.
+- Auth entry selection uses /register?tab=login and preserves tab/mode in URL parameters; selecting a cabinet never assigns a permission or role.

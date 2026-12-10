@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ContactRequestForm } from "@/components/ContactRequestForm";
 import { ClipboardList, Users, Database, BarChart3, BookOpen, Settings } from "lucide-react";
 import {
   Dialog,
@@ -256,7 +257,6 @@ export const Footer = ({
             <section>
               <h3 className="font-semibold mb-2">Техническая поддержка</h3>
               <div className="text-sm text-muted-foreground space-y-1">
-                <p>Email: info@profilaktika.site</p>
                 <p>Время работы: Пн-Пт, 9:00-18:00 (МСК)</p>
               </div>
             </section>
@@ -273,9 +273,10 @@ export const Footer = ({
             <section>
               <h3 className="font-semibold mb-2">Коммерческие вопросы</h3>
               <div className="text-sm text-muted-foreground">
-                <p>Для получения коммерческого предложения заполните форму в системе или напишите на email: info@profilaktika.site</p>
+                <p>Для получения коммерческого предложения заполните форму в системе.</p>
               </div>
             </section>
+            <ContactRequestForm />
           </div>
         </DialogContent>
       </Dialog>

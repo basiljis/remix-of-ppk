@@ -42,7 +42,7 @@ export function PublicNavbar({
   showHomeButton = true,
   currentPage,
   showSecondaryNav = true,
-  authLink = '/auth'
+  authLink = '/register?tab=login'
 }: PublicNavbarProps) {
   const { t } = useTranslation();
   const location = useLocation();
@@ -148,7 +148,7 @@ export function PublicNavbar({
                 </Button>
               </Link>
             ) : (
-              <Link to={authLink}>
+              <Link to="/register?tab=login">
                 <Button size="sm">{t('nav.login')}</Button>
               </Link>
             )}
@@ -281,7 +281,7 @@ export function PublicNavbar({
                         </Link>
                       ) : (
                         <>
-                          <Link to={authLink} onClick={closeMobileMenu} className="block">
+                          <Link to="/register?tab=login" onClick={closeMobileMenu} className="block">
                             <Button className="w-full">{t('nav.login')}</Button>
                           </Link>
                           <Link to="/register" onClick={closeMobileMenu} className="block">

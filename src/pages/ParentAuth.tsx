@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
@@ -106,6 +106,7 @@ const getResetPasswordErrorMessage = (errorMessage: string): string => {
 
 const ParentAuth = () => {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { toast } = useToast();
   const { user } = useAuth();
 
@@ -381,7 +382,7 @@ const ParentAuth = () => {
               <p className="text-muted-foreground text-lg">Кабинет родителя</p>
             </div>
             
-            <Tabs defaultValue="login" className="w-full">
+            <Tabs value={searchParams.get("tab") === "signup" ? "signup" : "login"} onValueChange={tab => setSearchParams(previous => { const next = new URLSearchParams(previous); next.set("tab", tab); return next; }, { replace: true })} className="w-full">
               <TabsList className="grid w-full grid-cols-2 mb-6">
                 <TabsTrigger value="login">Вход</TabsTrigger>
                 <TabsTrigger value="signup">Регистрация</TabsTrigger>

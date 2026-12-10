@@ -288,6 +288,17 @@ export default function Home() {
       </section>
 
       {/* Testimonials */}
+      <section className="py-12 px-4 bg-muted/30">
+        <div className="container mx-auto max-w-4xl space-y-4">
+          <h2 className="text-2xl md:text-3xl font-bold">От идеи к единому пространству помощи ребёнку</h2>
+          <p className="text-muted-foreground leading-relaxed">Первый прототип universum. создан в 2024 году и представлен в Московском инновационном кластере. Проект возник из практической потребности: объединить разрозненную информацию и наладить взаимодействие родителей, педагогов, психологов и логопедов.</p>
+          <p className="text-muted-foreground leading-relaxed">Автор — Загладин Василий Сергеевич: 15 лет в системе психологической службы Москвы; три проекта получили статус городских информационных систем.</p>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild variant="outline"><Link to="/about">История проекта</Link></Button>
+            <Button asChild variant="link"><Link to="/blog/universum-top-100-kivo-2026">universum. — в топ-100 КИВО 2026</Link></Button>
+          </div>
+        </div>
+      </section>
       <TestimonialsSection />
 
       {/* Trust */}

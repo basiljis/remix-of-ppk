@@ -21,6 +21,7 @@ import { AuthFooter } from "@/components/AuthFooter";
 import { PublicNavbar } from "@/components/PublicNavbar";
 import { fetchSystemSetting } from "@/hooks/useSystemSetting";
 import { AutoApproveStatusHint } from "@/components/AutoApproveStatusHint";
+import { manualOrganizationSchema } from "@/lib/publicForms";
 
 // Positions excluded for private practice
 const EXCLUDED_POSITIONS = [
@@ -131,7 +132,14 @@ const Auth = () => {
   const [welcomeUserName, setWelcomeUserName] = useState("");
 
   // Registration mode: 'organization' or 'private'
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const authTab = searchParams.get("tab") === "signup" ? "signup" : "login";
+  const [manualOrganization, setManualOrganization] = useState(false);
+  const [manualOrganizationName, setManualOrganizationName] = useState("");
+  const changeMode = (mode: 'organization' | 'private') => {
+    setRegistrationMode(mode);
+    setSearchParams(previous => { const next = new URLSearchParams(previous); next.set("mode", mode); return next; }, { replace: true });
+  };
   const [registrationMode, setRegistrationMode] = useState<'organization' | 'private'>(
     searchParams.get('mode') === 'organization' ? 'organization' : 'private'
   );
@@ -259,6 +267,14 @@ const Auth = () => {
       
       const validatedData = result.data;
 
+      if (manualOrganization) {
+        const organization = manualOrganizationSchema.safeParse({ name: manualOrganizationName, regionId: validatedData.regionId });
+        if (!organization.success) {
+          setSignupErrors({ organizationId: organization.error.issues[0]?.message || "Укажите организацию" });
+          return;
+        }
+      }
+
       // Check if email already exists
       const { data: existingUser, error: checkError } = await supabase
         .from('profiles')
@@ -295,8 +311,16 @@ const Auth = () => {
       if (authError) throw authError;
       if (!authData.user) throw new Error(t('toasts.userCreateError'));
 
+      if (manualOrganization) {
+        const { data: organizationId, error: organizationError } = await supabase.rpc("create_registration_organization", {
+          p_name: manualOrganizationName.trim(), p_region_id: validatedData.regionId,
+        });
+        if (organizationError || !organizationId) throw new Error("Не удалось сохранить организацию. Обратитесь через форму поддержки.");
+        validatedData.organizationId = organizationId;
+      }
+
       // Check global setting: auto-approve org users (skip admin validation)
-      const autoApprove = await fetchSystemSetting<boolean>(
+      const autoApprove = !manualOrganization && await fetchSystemSetting<boolean>(
         'auto_approve_org_users',
         true
       );
@@ -581,7 +605,7 @@ const Auth = () => {
       
       <main className="flex-1 flex items-center justify-center bg-gradient-to-br from-primary/5 to-primary/10 p-4 pt-32">
         
-        <div className="w-full max-w-6xl grid md:grid-cols-2 gap-0 bg-background rounded-2xl shadow-2xl overflow-hidden">
+        <div className={`w-full grid gap-0 bg-background rounded-2xl shadow-2xl overflow-hidden ${authTab === "signup" ? "max-w-2xl" : "max-w-6xl md:grid-cols-2"}`}>
         {/* Left side - Form */}
         <div className="p-8 md:p-12 flex flex-col justify-center">
           <div className="mb-8 text-center">
@@ -589,7 +613,7 @@ const Auth = () => {
             <p className="text-muted-foreground text-lg">{t('tagline')}</p>
           </div>
           
-          <Tabs defaultValue="login" className="w-full">
+          <Tabs value={authTab} onValueChange={tab => setSearchParams(previous => { const next = new URLSearchParams(previous); next.set("tab", tab); return next; }, { replace: true })} className="w-full">
             <TabsList className="grid w-full grid-cols-2 mb-6">
               <TabsTrigger value="login">{t('tabs.login')}</TabsTrigger>
               <TabsTrigger value="signup">{t('tabs.signup')}</TabsTrigger>
@@ -683,7 +707,7 @@ const Auth = () => {
                   type="button"
                   variant={registrationMode === 'private' ? 'default' : 'outline'}
                   size="sm"
-                  onClick={() => setRegistrationMode('private')}
+                  onClick={() => changeMode('private')}
                   className="flex-1"
                 >
                   {t('signup.modes.private')}
@@ -692,7 +716,7 @@ const Auth = () => {
                   type="button"
                   variant={registrationMode === 'organization' ? 'default' : 'outline'}
                   size="sm"
-                  onClick={() => setRegistrationMode('organization')}
+                  onClick={() => changeMode('organization')}
                   className="flex-1"
                 >
                   {t('signup.modes.organization')}
@@ -827,31 +851,16 @@ const Auth = () => {
                       )}
                     </div>
 
-                    <div className="space-y-2">
-                      <Label htmlFor="role" className="text-sm">{t('signup.fields.role')} *</Label>
-                      <Select
-                        value={signupData.role}
-                        onValueChange={(value: "user" | "regional_operator" | "admin") => {
-                          setSignupData({ ...signupData, role: value });
-                          setSignupErrors({ ...signupErrors, role: "" });
-                        }}
-                        required
-                      >
-                        <SelectTrigger className={`h-10 ${signupErrors.role ? "border-destructive focus-visible:ring-destructive" : ""}`}>
-                          <SelectValue placeholder={t('signup.placeholders.selectRole')} />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="user">{t('signup.roles.user')}</SelectItem>
-                          <SelectItem value="regional_operator">{t('signup.roles.regionalOperator')}</SelectItem>
-                          <SelectItem value="admin">{t('signup.roles.admin')}</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      {signupErrors.role && (
-                        <p className="text-sm text-destructive">{signupErrors.role}</p>
-                      )}
-                    </div>
-
                     <div className="space-y-2 md:col-span-2">
+                      <div className="flex flex-wrap gap-2">
+                        <Button type="button" size="sm" variant={!manualOrganization ? "default" : "outline"} onClick={() => { setManualOrganization(false); setSignupData({ ...signupData, organizationId: "" }); }}>Выбрать из списка</Button>
+                        <Button type="button" size="sm" variant={manualOrganization ? "default" : "outline"} onClick={() => { setManualOrganization(true); setSignupData({ ...signupData, organizationId: "manual" }); }}>Ввести вручную</Button>
+                      </div>
+                      {manualOrganization ? <div className="space-y-2">
+                        <Label htmlFor="manual-organization-name">Название организации *</Label>
+                        <Input id="manual-organization-name" value={manualOrganizationName} maxLength={200} required onChange={e => setManualOrganizationName(e.target.value)} />
+                        <p className="text-xs text-muted-foreground">Организацию и заявку проверит администратор. До проверки она не появится в публичном каталоге.</p>
+                      </div> :
                       <OrganizationSelector
                         value={signupData.organizationId}
                         onChange={(value) => {
@@ -860,7 +869,7 @@ const Auth = () => {
                         }}
                         placeholder={t('signup.placeholders.organization')}
                         regionFilter={signupData.regionId}
-                      />
+                      />}
                       {signupErrors.organizationId && (
                         <p className="text-sm text-destructive">{signupErrors.organizationId}</p>
                       )}
@@ -1077,7 +1086,7 @@ const Auth = () => {
         </div>
 
         {/* Right side - Feature blocks */}
-        <div className="hidden md:flex flex-col relative bg-gradient-to-br from-primary to-primary/80 p-8 justify-center">
+        <div className={`${authTab === "signup" ? "hidden" : "hidden md:flex"} flex-col relative bg-gradient-to-br from-primary to-primary/80 p-8 justify-center`}>
           <div className="space-y-5">
             {/* Child Card Block - Core feature */}
             <div className="bg-white/15 backdrop-blur-sm rounded-xl p-6 border border-white/20">

@@ -852,6 +852,37 @@ export type Database = {
           },
         ]
       }
+      contact_requests: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          message: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          message: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          message?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       development_age_groups: {
         Row: {
           created_at: string
@@ -3747,6 +3778,10 @@ export type Database = {
     }
     Functions: {
       assign_parent_role: { Args: { _user_id: string }; Returns: undefined }
+      create_registration_organization: {
+        Args: { p_name: string; p_region_id: string }
+        Returns: string
+      }
       generate_child_credentials: {
         Args: { p_parent_child_id: string }
         Returns: {
@@ -3882,6 +3917,15 @@ export type Database = {
       }
       show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
+      submit_contact_request: {
+        Args: {
+          p_consent: boolean
+          p_email: string
+          p_full_name: string
+          p_message: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_role:
