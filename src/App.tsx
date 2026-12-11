@@ -65,6 +65,7 @@ const Pricing = lazyWithRetry(() => import("./pages/Pricing"));
 const Instructions = lazyWithRetry(() => import("./pages/Instructions"));
 const Legal = lazyWithRetry(() => import("./pages/Legal"));
 const LegalSection = lazyWithRetry(() => import("./pages/LegalSection"));
+const LegalDocument = lazyWithRetry(() => import("./pages/LegalDocument"));
 const PmpkPreparation = lazyWithRetry(() => import("./pages/guides/PmpkPreparation"));
 const PpkConclusion = lazyWithRetry(() => import("./pages/guides/PpkConclusion"));
 const PpkProtocol = lazyWithRetry(() => import("./pages/guides/PpkProtocol"));
@@ -152,6 +153,7 @@ const App = () => {
                       <Route path="/registry" element={<Registry />} />
                       <Route path="/patents" element={<Patents />} />
                       <Route path="/legal/:sectionId" element={<LegalSection />} />
+                      <Route path="/legal/:sectionId/documents/:documentId" element={<LegalDocument />} />
                       <Route path="/app" element={<Suspense fallback={<IndexSkeleton />}><Index /></Suspense>} />
                       <Route path="/auth" element={<Auth />} />
                       <Route path="/register" element={<Register />} />

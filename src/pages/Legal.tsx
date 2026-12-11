@@ -34,6 +34,8 @@ import { useLogLegalView, useLegalViewStats } from "@/hooks/useLegalViews";
 import { LegalSubscriptionForm } from "@/components/LegalSubscriptionForm";
 import { LegalUpdatesHistory } from "@/components/LegalUpdatesHistory";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PrintButton } from "@/components/PrintButton";
+import { getLegalDocumentPath } from "@/data/legalSections";
 
 function matchesQuery(doc: LegalDoc, q: string, audience: string): boolean {
   const term = q.trim().toLowerCase();
@@ -110,7 +112,7 @@ export default function Legal() {
     <div className="min-h-screen flex flex-col bg-background">
       <PublicNavbar currentPage="legal" showSecondaryNav={false} />
 
-      <main className="flex-1 pt-24 pb-16 px-4">
+      <main className="flex-1 pt-24 pb-16 px-4 print-area">
         <div className="container mx-auto max-w-6xl">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div className="max-w-2xl">
@@ -122,6 +124,7 @@ export default function Legal() {
               </p>
             </div>
             <div className="flex items-center gap-3">
+              <PrintButton />
               <div className="flex flex-col items-end">
                 <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Визиты</span>
                 <span className="text-lg font-mono font-bold text-primary leading-none">
@@ -330,7 +333,7 @@ export default function Legal() {
 
                                     <div className="flex flex-wrap items-center gap-2">
                                       <Button asChild variant="secondary" size="sm" className="h-8 text-[11px] px-3 font-semibold hover:bg-primary hover:text-primary-foreground transition-colors gap-1.5 border border-primary/10 shadow-sm">
-                                        <Link to={`/legal/${section.id}#document-${docIndex + 1}`} className="flex items-center">
+                                        <Link to={getLegalDocumentPath(section.id, doc)} className="flex items-center">
                                           Подробнее
                                           <ChevronRight className="h-3.5 w-3.5" />
                                         </Link>

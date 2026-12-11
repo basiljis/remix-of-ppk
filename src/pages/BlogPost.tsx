@@ -22,6 +22,7 @@ import { toast } from "sonner";
 import DevelopmentBlocksComparison from "@/components/blog/DevelopmentBlocksComparison";
 import BlogComments from "@/components/blog/BlogComments";
 import SptCalendarExport from "@/components/blog/SptCalendarExport";
+import { PrintButton } from "@/components/PrintButton";
 
 const INTERACTIVE_SLUGS = new Set(["5-blokov-razvitiya-rebenka"]);
 
@@ -268,7 +269,7 @@ export default function BlogPost() {
         ) : (
           <>
             {/* HERO */}
-            <header className="relative border-b border-border/60 bg-gradient-to-b from-accent/30 via-background to-background">
+            <header className="print-area relative border-b border-border/60 bg-gradient-to-b from-accent/30 via-background to-background">
               <div className="container mx-auto max-w-3xl px-4 pt-28 md:pt-32 pb-10">
                 <nav aria-label="breadcrumb" className="text-sm text-muted-foreground mb-6">
                   <Link to="/" className="hover:text-foreground">{t("blogPage.breadcrumbHome")}</Link>
@@ -326,13 +327,14 @@ export default function BlogPost() {
                     {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
                     {t("blogPost.share")}
                   </Button>
+                  <PrintButton />
                 </div>
               </div>
             </header>
 
             <div className="container mx-auto max-w-6xl px-4 py-12 md:py-16">
               <div className="grid lg:grid-cols-[minmax(0,1fr)_240px] gap-10">
-                <article ref={articleRef} className="min-w-0">
+                <article ref={articleRef} className="min-w-0 print-area">
 
                   <div
                     className="prose prose-slate dark:prose-invert max-w-none blog-prose"

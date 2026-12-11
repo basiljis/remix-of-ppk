@@ -178,26 +178,14 @@ export default function Blog() {
           </div>
         </header>
 
-        <div className="mb-8 grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="mb-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
           {[
             { icon: FileText, label: isEn ? "Articles" : "Статей", value: posts.length },
             { icon: Eye, label: isEn ? "Views" : "Просмотров", value: totalViews },
             { icon: Users, label: isEn ? "Unique visitors" : "Уникальных читателей", value: uniqueVisitors },
             { icon: ThumbsUp, label: isEn ? "Helpful votes" : "Оценок «полезно»", value: likesTotal },
           ].map(({ icon: Icon, label, value }) => (
-            <Card key={label}>
-              <CardContent className="p-4 flex items-center gap-3">
-                <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-2xl font-bold leading-tight tabular-nums">
-                    {value.toLocaleString(isEn ? "en-US" : "ru-RU")}
-                  </div>
-                  <div className="text-xs text-muted-foreground truncate">{label}</div>
-                </div>
-              </CardContent>
-            </Card>
+            <span key={label} className="inline-flex items-center gap-1.5"><Icon className="h-3.5 w-3.5" />{label}: <span className="tabular-nums">{value.toLocaleString(isEn ? "en-US" : "ru-RU")}</span></span>
           ))}
         </div>
 

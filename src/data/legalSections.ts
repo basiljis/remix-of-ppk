@@ -447,3 +447,14 @@ export const legalSections: LegalSection[] = [
 export function getLegalSection(id: string): LegalSection | undefined {
   return legalSections.find((s) => s.id === id);
 }
+
+export function getLegalDocumentPath(sectionId: string, doc: LegalDoc): string {
+  const index = getLegalSection(sectionId)?.docs.findIndex(item => item.title === doc.title) ?? -1;
+  return index < 0 ? `/legal/${sectionId}` : `/legal/${sectionId}/documents/document-${index + 1}`;
+}
+
+export function getLegalDocument(sectionId: string, documentId: string): LegalDoc | undefined {
+  const match = /^document-([1-9]\d*)$/.exec(documentId);
+  if (!match) return undefined;
+  return getLegalSection(sectionId)?.docs[Number(match[1]) - 1];
+}

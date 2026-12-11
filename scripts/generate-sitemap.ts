@@ -5,6 +5,7 @@
  */
 import { writeFileSync } from "fs";
 import { resolve } from "path";
+import { legalSections, getLegalDocumentPath } from "../src/data/legalSections";
 
 const BASE_URL = "https://unvrsm.ru";
 const LANGS = ["ru", "en", "zh"] as const;
@@ -41,6 +42,7 @@ const staticEntries: Entry[] = [
   { path: "/guides/parent-refusal", changefreq: "monthly", priority: "0.9" },
   { path: "/guides/iom", changefreq: "monthly", priority: "0.9" },
   { path: "/templates", changefreq: "monthly", priority: "0.9" },
+  ...legalSections.flatMap(section => section.docs.map(doc => ({ path: getLegalDocumentPath(section.id, doc), changefreq: "monthly", priority: "0.6" }))),
 ];
 
 async function fetchPosts(): Promise<Entry[]> {

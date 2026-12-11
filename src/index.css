@@ -2,6 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: white; color: black; }
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  header.fixed, footer, aside, .print\:hidden, button { display: none !important; }
+  .print-area { padding-top: 0 !important; padding-bottom: 0 !important; }
+  .print-area nav { display: none; }
+  .print-area h1, .print-area h2, .print-area h3 { break-after: avoid; }
+  .print-area table { display: table !important; width: 100%; overflow: visible; }
+  .print-area tr, .print-area blockquote { break-inside: avoid; }
+  .print-area a { color: inherit; text-decoration: underline; }
+  .print-area .line-clamp-2, .print-area .line-clamp-3 { display: block; -webkit-line-clamp: unset; }
+  body:has(.print-area) #main-content { display: block; }
+}
+
 @layer utilities {
   .scrollbar-hide {
     -ms-overflow-style: none;

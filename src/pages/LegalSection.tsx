@@ -8,7 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ArrowLeft, ChevronDown, ChevronRight, ExternalLink, FileText, BookOpen, Eye, Users } from "lucide-react";
-import { getLegalSection, legalSections } from "@/data/legalSections";
+import { getLegalSection, legalSections, getLegalDocumentPath } from "@/data/legalSections";
+import { PrintButton } from "@/components/PrintButton";
 import { useLogLegalView, useLegalViewStats } from "@/hooks/useLegalViews";
 
 export default function LegalSection() {
@@ -65,7 +66,7 @@ export default function LegalSection() {
     <div className="min-h-screen flex flex-col bg-background">
       <PublicNavbar currentPage="legal" showSecondaryNav={false} />
 
-      <main className="flex-1 pt-24 pb-16 px-4">
+      <main className="flex-1 pt-24 pb-16 px-4 print-area">
         <div className="container mx-auto max-w-4xl">
           {/* Breadcrumbs */}
           <nav className="text-sm text-muted-foreground mb-6 flex items-center gap-2 flex-wrap" aria-label="Хлебные крошки">
@@ -78,6 +79,7 @@ export default function LegalSection() {
           </nav>
 
           <div className="mb-8">
+            <div className="mb-4"><PrintButton /></div>
             <div className="flex items-center gap-3 mb-3">
               <Icon className="h-6 w-6 text-primary" />
               <h1 className="text-3xl md:text-4xl font-bold">{section.title}</h1>
@@ -98,7 +100,7 @@ export default function LegalSection() {
 
           <div className="space-y-3 mb-12">
             {section.docs.map((doc, docIndex) => (
-              <DocCard key={doc.title} doc={doc} id={`document-${docIndex + 1}`} />
+              <DocCard key={doc.title} doc={doc} id={`document-${docIndex + 1}`} path={getLegalDocumentPath(section.id, doc)} />
             ))}
           </div>
 
@@ -136,7 +138,7 @@ export default function LegalSection() {
   );
 }
 
-function DocCard({ doc, id }: { doc: import("@/data/legalSections").LegalDoc; id: string }) {
+function DocCard({ doc, id, path }: { doc: import("@/data/legalSections").LegalDoc; id: string; path: string }) {
   const [open, setOpen] = useState(false);
   const hasExcerpts = !!doc.excerpts?.length;
 
@@ -168,6 +170,7 @@ function DocCard({ doc, id }: { doc: import("@/data/legalSections").LegalDoc; id
       <CardContent className="pt-0 pl-12">
         {doc.meta && <p className="text-xs text-muted-foreground mb-1">{doc.meta}</p>}
         <p className="text-sm text-muted-foreground">{doc.description}</p>
+        <Button asChild variant="secondary" size="sm" className="mt-3 mr-2"><Link to={path}>Подробнее</Link></Button>
 
         <Button asChild variant="outline" size="sm" className="mt-3 h-8 gap-2 text-xs">
           <a href={doc.url} target="_blank" rel="noopener noreferrer">

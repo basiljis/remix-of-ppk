@@ -1,20 +1,21 @@
-import { describe, expect, test } from "bun:test";
+import { describe, test } from "node:test";
+import assert from "node:assert/strict";
 import { contactRequestSchema, manualOrganizationSchema } from "./publicForms";
 
 describe("Ручная организация", () => {
   test("принимает введённое вручную название и регион", () => {
-    expect(manualOrganizationSchema.parse({ name: "  Центр развития  ", regionId: "77" })).toEqual({ name: "Центр развития", regionId: "77" });
+    assert.deepEqual(manualOrganizationSchema.parse({ name: "  Центр развития  ", regionId: "77" }), { name: "Центр развития", regionId: "77" });
   });
   test("без названия нельзя оформить организацию", () => {
-    expect(manualOrganizationSchema.safeParse({ name: "", regionId: "77" }).success).toBe(false);
+    assert.equal(manualOrganizationSchema.safeParse({ name: "", regionId: "77" }).success, false);
   });
 });
 describe("Обращения", () => {
   const request = { fullName: "Ирина", email: "irina@example.org", message: "Нужна помощь с регистрацией", consent: true };
   test("обращение требует согласия на обработку данных", () => {
-    expect(contactRequestSchema.safeParse({ ...request, consent: false }).success).toBe(false);
+    assert.equal(contactRequestSchema.safeParse({ ...request, consent: false }).success, false);
   });
   test("почта для ответа должна быть корректной", () => {
-    expect(contactRequestSchema.safeParse({ ...request, email: "not-an-email" }).success).toBe(false);
+    assert.equal(contactRequestSchema.safeParse({ ...request, email: "not-an-email" }).success, false);
   });
 });
