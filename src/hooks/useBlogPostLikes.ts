@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { getVisitorId } from "@/hooks/useBlogViews";
+import { getGuestRatingToken } from "@/lib/guestRatingToken";
 
 /** Aggregated "helpful" votes per post slug. */
 export function useBlogPostLikeStats() {
@@ -34,22 +34,11 @@ export function useBlogPostRating(slug: string | undefined) {
     let active = true;
     (async () => {
       setLoading(true);
-      const visitor = getVisitorId();
-      const [{ count: total }, { data: mine }] = await Promise.all([
-        (supabase as any)
-          .from("blog_post_likes")
-          .select("*", { count: "exact", head: true })
-          .eq("post_slug", slug),
-        (supabase as any)
-          .from("blog_post_likes")
-          .select("id")
-          .eq("post_slug", slug)
-          .eq("visitor_id", visitor)
-          .maybeSingle(),
-      ]);
+      const { data } = await supabase.rpc("get_guest_blog_rating", { p_slug: slug, p_token: getGuestRatingToken() });
+      const mine = data?.[0];
       if (!active) return;
-      setCount(total ?? 0);
-      setLiked(!!mine);
+      setCount(Number(mine?.total) || 0);
+      setLiked(mine?.liked === true);
       setLoading(false);
     })();
     return () => {
@@ -59,23 +48,17 @@ export function useBlogPostRating(slug: string | undefined) {
 
   const toggle = useCallback(async () => {
     if (!slug || saving) return;
-    const visitor = getVisitorId();
     const next = !liked;
     setSaving(true);
     setLiked(next);
     setCount((c) => Math.max(0, c + (next ? 1 : -1)));
-    const { error } = next
-      ? await (supabase as any)
-          .from("blog_post_likes")
-          .insert({ post_slug: slug, visitor_id: visitor })
-      : await (supabase as any)
-          .from("blog_post_likes")
-          .delete()
-          .eq("post_slug", slug)
-          .eq("visitor_id", visitor);
+    const { data, error } = await supabase.rpc("set_guest_blog_rating", { p_slug: slug, p_token: getGuestRatingToken(), p_liked: next });
     if (error) {
       setLiked(!next);
       setCount((c) => Math.max(0, c + (next ? -1 : 1)));
+    } else if (data?.[0]) {
+      setCount(Number(data[0].total));
+      setLiked(data[0].liked);
     }
     setSaving(false);
   }, [slug, liked, saving]);

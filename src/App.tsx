@@ -33,6 +33,7 @@ const Index = lazyWithRetry(() => import("./pages/Index"));
 const Auth = lazyWithRetry(() => import("./pages/Auth"));
 const Register = lazyWithRetry(() => import("./pages/Register"));
 const ParentAuth = lazyWithRetry(() => import("./pages/ParentAuth"));
+const ParentTestDemo = lazyWithRetry(() => import("./pages/ParentTestDemo"));
 const ParentDashboard = lazyWithRetry(() => import("./pages/ParentDashboard"));
 const ParentMaterials = lazyWithRetry(() => import("./pages/ParentMaterials"));
 const ChildPlayground = lazyWithRetry(() => import("./pages/ChildPlayground"));
@@ -158,6 +159,7 @@ const App = () => {
                       <Route path="/auth" element={<Auth />} />
                       <Route path="/register" element={<Register />} />
                       <Route path="/parent-auth" element={<ParentAuth />} />
+                      <Route path="/parent-test" element={<ParentTestDemo />} />
                       <Route path="/parent" element={<ParentDashboard />} />
                       <Route path="/parent/materials" element={<ParentMaterials />} />
                       <Route path="/child-playground" element={<ChildPlayground />} />

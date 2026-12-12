@@ -19,7 +19,8 @@ import { SystemInfoDialog } from "@/components/SystemInfoDialog";
 import { SupportDialog } from "@/components/SupportDialog";
 import { AuthFooter } from "@/components/AuthFooter";
 import { PublicNavbar } from "@/components/PublicNavbar";
-import { fetchSystemSetting } from "@/hooks/useSystemSetting";
+import { fetchSystemSetting, useSystemSetting } from "@/hooks/useSystemSetting";
+import { SignupCaptcha } from "@/components/SignupCaptcha";
 import { AutoApproveStatusHint } from "@/components/AutoApproveStatusHint";
 import { manualOrganizationSchema } from "@/lib/publicForms";
 
@@ -36,6 +37,8 @@ const Auth = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { user } = useAuth();
+  const { value: captchaSiteKey } = useSystemSetting<string>("turnstile_site_key", "");
+  const [captchaToken, setCaptchaToken] = useState("");
 
   // Redirect if already authenticated
   if (user) {
@@ -247,6 +250,7 @@ const Auth = () => {
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (captchaSiteKey && !captchaToken) { toast({ title: "Пройдите проверку CAPTCHA", variant: "destructive" }); return; }
     setLoading(true);
     setSignupErrors({});
 
@@ -302,6 +306,7 @@ const Auth = () => {
         password: validatedData.password,
         options: {
           emailRedirectTo: `${window.location.origin}/`,
+          captchaToken: captchaToken || undefined,
           data: {
             full_name: validatedData.fullName,
           },
@@ -428,6 +433,7 @@ const Auth = () => {
 
   const handlePrivateSignup = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (captchaSiteKey && !captchaToken) { toast({ title: "Пройдите проверку CAPTCHA", variant: "destructive" }); return; }
     setLoading(true);
     setPrivateSignupErrors({});
 
@@ -475,6 +481,7 @@ const Auth = () => {
         password: validatedData.password,
         options: {
           emailRedirectTo: `${window.location.origin}/`,
+          captchaToken: captchaToken || undefined,
           data: {
             full_name: validatedData.fullName,
           },
@@ -900,6 +907,7 @@ const Auth = () => {
                     </div>
                   </div>
 
+                  <SignupCaptcha siteKey={captchaSiteKey} onToken={setCaptchaToken} />
                   <Button 
                     type="submit" 
                     className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-medium" 
@@ -1067,6 +1075,7 @@ const Auth = () => {
                     </div>
                   </div>
 
+                  <SignupCaptcha siteKey={captchaSiteKey} onToken={setCaptchaToken} />
                   <Button 
                     type="submit" 
                     className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-medium" 

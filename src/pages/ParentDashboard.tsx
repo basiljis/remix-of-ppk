@@ -22,6 +22,7 @@ import { cn } from "@/lib/utils";
 import { ParentCalendar } from "@/components/ParentCalendar";
 import { BookConsultationDialog } from "@/components/BookConsultationDialog";
 import { ParentTestsSection } from "@/components/ParentTestsSection";
+import { ParentReflectionTests } from "@/components/ParentReflectionTests";
 import { ParentNotificationsDialog } from "@/components/ParentNotificationsDialog";
 import { EditChildDialog } from "@/components/EditChildDialog";
 import { ChildTestResultsBadges } from "@/components/ChildTestResultsBadges";
@@ -909,6 +910,7 @@ export default function ParentDashboard() {
         );
       case "tests":
         return (
+          <>
           <ParentTestsSection 
             parentUserId={profile?.id || ""} 
             children={children.map(c => ({ 
@@ -918,6 +920,8 @@ export default function ParentDashboard() {
               birth_date: c.birth_date
             }))} 
           />
+          <ParentReflectionTests />
+          </>
         );
       case "calendar":
         return (

@@ -9,6 +9,7 @@ import { UserManagementEnhanced } from "@/components/UserManagementEnhanced";
 import { AccessRequestsManagement } from "@/components/AccessRequestsManagement";
 import { RegistrationApprovalSettings } from "@/components/RegistrationApprovalSettings";
 import { ContactRequestsPanel } from "@/components/ContactRequestsPanel";
+import { CaptchaSettings } from "@/components/CaptchaSettings";
 import { CommercialOfferRequestsManagement } from "@/components/CommercialOfferRequestsManagement";
 import { AdminStatisticsPanel } from "@/components/AdminStatisticsPanel";
 import { SchoolYearsManagement } from "@/components/SchoolYearsManagement";
@@ -174,6 +175,7 @@ export const Administration = ({ activeSubTab = "access-requests" }: Administrat
         <div className="space-y-6">
           <RegistrationApprovalSettings />
           <ContactRequestsPanel />
+          <CaptchaSettings />
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">

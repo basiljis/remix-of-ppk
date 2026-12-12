@@ -17,6 +17,8 @@ import { AuthFooter } from "@/components/AuthFooter";
 import { ParentSystemInfoDialog } from "@/components/ParentSystemInfoDialog";
 import { Heart, Users, Baby, Shield, Gamepad2 } from "lucide-react";
 import { PublicNavbar } from "@/components/PublicNavbar";
+import { SignupCaptcha } from "@/components/SignupCaptcha";
+import { useSystemSetting } from "@/hooks/useSystemSetting";
 
 const parentSignupSchema = z.object({
   fullName: z.string()
@@ -109,6 +111,8 @@ const ParentAuth = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const { toast } = useToast();
   const { user } = useAuth();
+  const { value: captchaSiteKey } = useSystemSetting<string>("turnstile_site_key", "");
+  const [captchaToken, setCaptchaToken] = useState("");
 
   const [loading, setLoading] = useState(false);
 

@@ -287,6 +287,7 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          owner_token_hash: string | null
           post_slug: string
           visitor_id: string
         }
@@ -294,12 +295,14 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: string
+          owner_token_hash?: string | null
           post_slug: string
           visitor_id: string
         }
         Update: {
           created_at?: string
           id?: string
+          owner_token_hash?: string | null
           post_slug?: string
           visitor_id?: string
         }
@@ -3875,6 +3878,13 @@ export type Database = {
           views: number
         }[]
       }
+      get_guest_blog_rating: {
+        Args: { p_slug: string; p_token: string }
+        Returns: {
+          liked: boolean
+          total: number
+        }[]
+      }
       get_legal_view_stats: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -3914,6 +3924,13 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      set_guest_blog_rating: {
+        Args: { p_liked: boolean; p_slug: string; p_token: string }
+        Returns: {
+          liked: boolean
+          total: number
+        }[]
       }
       show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }

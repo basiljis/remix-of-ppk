@@ -32,6 +32,7 @@ const staticEntries: Entry[] = [
   { path: "/for-specialists", changefreq: "monthly", priority: "0.9" },
   { path: "/for-organizations", changefreq: "monthly", priority: "0.9" },
   { path: "/for-parents", changefreq: "monthly", priority: "0.9" },
+  { path: "/parent-test", changefreq: "monthly", priority: "0.8" },
   { path: "/blog", changefreq: "daily", priority: "0.9" },
   { path: "/legal", changefreq: "weekly", priority: "0.8" },
   { path: "/guides/pmpk-preparation", changefreq: "monthly", priority: "0.9" },

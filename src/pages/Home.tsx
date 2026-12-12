@@ -288,6 +288,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials */}
+      <section className="py-12 px-4"><div className="container mx-auto max-w-4xl space-y-4"><h2 className="text-2xl md:text-3xl font-bold">Сопровождение детей с РАС и ОВЗ</h2><p className="text-muted-foreground leading-relaxed">universum. предназначен в том числе для совместной работы родителей, педагогов и специалистов с детьми с расстройствами аутистического спектра (РАС) и ограниченными возможностями здоровья (ОВЗ). Карточка ребёнка помогает сохранять историю сопровождения, рекомендации и результаты работы.</p><p className="text-sm text-muted-foreground">Поддержка учитывает индивидуальные потребности ребёнка. Решения о специальных условиях и методах принимают специалисты; система не заменяет ПМПК и не ставит диагнозы.</p><div className="flex flex-wrap gap-3"><Button asChild variant="outline"><Link to="/for-parents">Семьям и родителям</Link></Button><Button asChild variant="link"><Link to="/parent-test">Пример родительского теста</Link></Button></div></div></section>
       <section className="py-12 px-4 bg-muted/30">
         <div className="container mx-auto max-w-4xl space-y-4">
           <h2 className="text-2xl md:text-3xl font-bold">От идеи к единому пространству помощи ребёнку</h2>
