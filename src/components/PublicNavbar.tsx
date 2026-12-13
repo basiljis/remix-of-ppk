@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,8 @@ import {
   Heart, Menu, GraduationCap, Building2, Home, BookOpen, Scale, Newspaper, Wallet, UserPlus, LayoutDashboard
 } from "lucide-react";
 import brandLogo from "@/assets/brand-logo.png";
+import { NotificationsDialog } from "@/components/NotificationsDialog";
+import { ParentNotificationsDialog } from "@/components/ParentNotificationsDialog";
 
 interface PublicNavbarProps {
   showHomeButton?: boolean;
@@ -46,6 +48,7 @@ export function PublicNavbar({
 }: PublicNavbarProps) {
   const { t } = useTranslation();
   const location = useLocation();
+  const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMobileMenu = () => setMobileOpen(false);
   const activePage = currentPage ?? getPageKeyFromPath(location.pathname);
@@ -97,7 +100,7 @@ export function PublicNavbar({
             <span className="text-xl font-bold">universum.</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6 flex-1 justify-center">
+          <nav className="hidden lg:flex items-center gap-4 flex-1 justify-center">
             <Link
               to="/for-organizations"
               className={`text-sm ${activePage === 'organizations' ? 'font-medium text-foreground' : 'text-muted-foreground hover:text-foreground'} transition-colors`}
@@ -137,7 +140,9 @@ export function PublicNavbar({
             </Link>
           </nav>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-2 ml-auto">
+            {showHomeButton && <Button asChild variant="ghost" size="icon"><Link to="/" aria-label="На главную" title="На главную"><Home className="h-5 w-5" /></Link></Button>}
+            {cabinetPath === "/parent" ? <ParentNotificationsDialog onNavigate={tab => navigate(`/parent?tab=${encodeURIComponent(tab)}`)} /> : cabinetPath && <NotificationsDialog onNavigate={tab => navigate(tab === "profile" ? "/profile" : `/app?tab=${encodeURIComponent(tab)}`)} />}
             <LanguageToggle />
             <ThemeToggle />
             {cabinetPath ? (
@@ -155,7 +160,9 @@ export function PublicNavbar({
           </div>
 
           {/* Mobile Menu */}
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-1 lg:hidden ml-auto">
+            {showHomeButton && <Button asChild variant="ghost" size="icon"><Link to="/" aria-label="На главную" title="На главную"><Home className="h-5 w-5" /></Link></Button>}
+            {cabinetPath === "/parent" ? <ParentNotificationsDialog onNavigate={tab => navigate(`/parent?tab=${encodeURIComponent(tab)}`)} /> : cabinetPath && <NotificationsDialog onNavigate={tab => navigate(tab === "profile" ? "/profile" : `/app?tab=${encodeURIComponent(tab)}`)} />}
             <LanguageToggle />
             <ThemeToggle />
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -303,7 +310,7 @@ export function PublicNavbar({
 
       {/* Secondary navigation bar */}
       {showSecondaryNav && (
-        <div className="hidden md:block fixed top-16 left-0 right-0 z-40 bg-muted/50 backdrop-blur border-b">
+        <div className="hidden lg:block fixed top-16 left-0 right-0 z-40 bg-muted/50 backdrop-blur border-b">
           <div className="container mx-auto flex h-10 items-center justify-center gap-6 px-4">
             <Link
               to="/specialists"

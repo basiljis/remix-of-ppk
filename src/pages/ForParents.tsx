@@ -147,7 +147,7 @@ export default function ForParents() {
 
       {/* Hero */}
       <section className="pt-40 pb-16 px-4 bg-gradient-to-br from-pink-500/10 to-pink-600/5">
-        <div className="container mx-auto max-w-4xl">
+        <div className="container mx-auto max-w-6xl">
           <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
             <ChevronLeft className="h-4 w-4" />
             На главную
@@ -195,7 +195,7 @@ export default function ForParents() {
 
       {/* How it works */}
       <section className="py-16 px-4">
-        <div className="container mx-auto max-w-4xl">
+        <div className="container mx-auto max-w-6xl">
           <h2 className="text-2xl font-bold mb-8 text-center">Как это работает</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {steps.map((step) => (
@@ -212,9 +212,9 @@ export default function ForParents() {
       </section>
 
       {/* Features */}
-      <section className="py-12 px-4"><div className="container mx-auto max-w-4xl space-y-4"><h2 className="text-2xl font-bold">Поддержка семей, в том числе с детьми с РАС и ОВЗ</h2><p className="text-muted-foreground leading-relaxed">universum. помогает родителям и специалистам согласованно сопровождать ребёнка с расстройствами аутистического спектра (РАС) или ограниченными возможностями здоровья (ОВЗ): видеть историю работы, обсуждать рекомендации ППк и отслеживать развитие.</p><p className="text-sm text-muted-foreground">РАС и ОВЗ не означают одно и то же. Программу сопровождения определяют специалисты с учётом потребностей ребёнка и рекомендаций ПМПК. Платформа не ставит диагнозы и не заменяет медицинскую помощь.</p><Button asChild variant="outline"><Link to="/parent-test">Попробовать тест «Стиль моего родительства»</Link></Button></div></section>
+      <section className="py-12 px-4"><div className="container mx-auto max-w-6xl space-y-4"><h2 className="text-2xl font-bold">Поддержка семей, в том числе с детьми с РАС и ОВЗ</h2><p className="text-muted-foreground leading-relaxed">universum. помогает родителям и специалистам согласованно сопровождать ребёнка с расстройствами аутистического спектра (РАС) или ограниченными возможностями здоровья (ОВЗ): видеть историю работы, обсуждать рекомендации ППк и отслеживать развитие.</p><p className="text-sm text-muted-foreground">РАС и ОВЗ не означают одно и то же. Программу сопровождения определяют специалисты с учётом потребностей ребёнка и рекомендаций ПМПК. Платформа не ставит диагнозы и не заменяет медицинскую помощь.</p><Button asChild variant="outline"><Link to="/parent-test">Попробовать тест «Стиль моего родительства»</Link></Button></div></section>
       <section className="py-16 px-4 bg-muted/30">
-        <div className="container mx-auto max-w-5xl">
+        <div className="container mx-auto max-w-6xl">
           <h2 className="text-2xl font-bold mb-8 text-center">Возможности личного кабинета</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature) => (
@@ -241,7 +241,7 @@ export default function ForParents() {
 
       {/* Consultation booking */}
       <section className="py-16 px-4">
-        <div className="container mx-auto max-w-4xl">
+        <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
               <h2 className="text-2xl font-bold mb-4">Запись на консультацию</h2>
@@ -293,7 +293,7 @@ export default function ForParents() {
 
       {/* Privacy */}
       <section className="py-16 px-4 bg-muted/30">
-        <div className="container mx-auto max-w-3xl text-center">
+        <div className="container mx-auto max-w-6xl text-center">
           <Shield className="h-12 w-12 mx-auto mb-4 text-primary" />
           <h2 className="text-2xl font-bold mb-4">Ваши данные защищены</h2>
           <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
@@ -319,7 +319,7 @@ export default function ForParents() {
 
       {/* FAQ for SEO */}
       <section className="py-16 px-4">
-        <div className="container mx-auto max-w-3xl">
+        <div className="container mx-auto max-w-6xl">
           <h2 className="text-2xl font-bold mb-8 text-center">Частые вопросы родителей</h2>
           <div className="space-y-4">
             {parentsFaq.map((item) => (
@@ -338,7 +338,7 @@ export default function ForParents() {
 
       {/* CTA */}
       <section className="py-16 px-4 bg-pink-500/5">
-        <div className="container mx-auto max-w-2xl text-center">
+        <div className="container mx-auto max-w-6xl text-center">
           <h2 className="text-2xl font-bold mb-4">Создайте личный кабинет</h2>
           <p className="text-muted-foreground mb-6">
             Регистрация занимает 1 минуту. Это бесплатно.

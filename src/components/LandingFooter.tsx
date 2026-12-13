@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Phone, FileText, Rss, BookOpen, Award } from "lucide-react";
-import registryBadge from "@/assets/registry-badge.png.asset.json";
+import { Phone, FileText, Rss, BookOpen } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { ContactRequestForm } from "@/components/ContactRequestForm";
@@ -20,10 +19,6 @@ export default function LandingFooter() {
               <span className="text-xl font-bold">universum.</span>
             </Link>
             <p className="text-sm text-muted-foreground">{t("footer.tagline")}</p>
-            <div className="mt-5 flex flex-col items-start gap-3">
-              <Link to="/registry"><img src={registryBadge.url} alt="Реестр отечественного программного обеспечения" className="h-auto w-44 max-w-full" /></Link>
-              <a href="http://kivo.hse.ru/tpost/olhkbmp1t1-top-100-kivo-2026-100-proektov-kotorie-r" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-primary"><Award className="h-5 w-5" /><span>КИВО 2026 · топ-100</span></a>
-            </div>
           </div>
 
           <div>
@@ -99,7 +94,6 @@ export default function LandingFooter() {
           <div className="flex flex-wrap gap-4 justify-center">
             <Link to="/legal" className="hover:text-foreground transition-colors">{t("footer.legalNav")}</Link>
             <Link to="/patents" className="hover:text-foreground transition-colors">{t("footer.patents")}</Link>
-            <Link to="/registry" className="hover:text-foreground transition-colors">{t("footer.registry")}</Link>
           </div>
         </div>
       </div>

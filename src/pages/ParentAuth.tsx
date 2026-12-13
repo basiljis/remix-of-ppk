@@ -232,6 +232,7 @@ const ParentAuth = () => {
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (captchaSiteKey && !captchaToken) { toast({ title: "Пройдите проверку CAPTCHA", variant: "destructive" }); return; }
     setLoading(true);
     setSignupErrors({});
 
@@ -275,6 +276,7 @@ const ParentAuth = () => {
         password: validatedData.password,
         options: {
           emailRedirectTo: `${window.location.origin}/parent`,
+          captchaToken: captchaToken || undefined,
           data: {
             full_name: validatedData.fullName,
             is_parent: true,
@@ -421,6 +423,7 @@ const ParentAuth = () => {
                       className="h-11"
                     />
                   </div>
+                  <SignupCaptcha siteKey={captchaSiteKey} onToken={setCaptchaToken} />
                   <Button 
                     type="submit" 
                     className="w-full h-11 bg-pink-600 hover:bg-pink-700 text-white font-medium" 

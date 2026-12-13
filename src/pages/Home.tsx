@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -6,7 +7,6 @@ import { PublicNavbar } from "@/components/PublicNavbar";
 import LandingFooter from "@/components/LandingFooter";
 import { useSeoMeta } from "@/hooks/useSeoMeta";
 import { FaqSection, homeFaqItems } from "@/components/home/FaqSection";
-import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { LeadCaptureForm } from "@/components/home/LeadCaptureForm";
 import { StickyMobileCta } from "@/components/home/StickyMobileCta";
 import { Typewriter } from "@/components/home/Typewriter";
@@ -30,6 +30,7 @@ import {
 
 export default function Home() {
   const { t, i18n } = useTranslation("pages");
+  const [leadFormOpen, setLeadFormOpen] = useState(false);
 
   const audiences = [
     {
@@ -81,20 +82,6 @@ export default function Home() {
     },
   ];
 
-  const trust = [
-    { icon: ShieldCheck, label: t("homePage.trust.fzLabel"), sub: t("homePage.trust.fzSub") },
-    { icon: Award, label: t("homePage.trust.registryLabel"), sub: t("homePage.trust.registrySub") },
-    { icon: Lock, label: t("homePage.trust.securityLabel"), sub: t("homePage.trust.securitySub") },
-    { icon: Sparkles, label: t("homePage.trust.orderLabel"), sub: t("homePage.trust.orderSub") },
-  ];
-
-  const stats = [
-    { value: "150+", label: t("homePage.stats.organizations") },
-    { value: "2 000+", label: t("homePage.stats.specialists") },
-    { value: "50 000+", label: t("homePage.stats.protocols") },
-    { value: t("homePage.stats.fiveYears"), label: t("homePage.stats.storageYears") },
-  ];
-
   const isEn = i18n.resolvedLanguage === "en" || i18n.language?.startsWith("en");
 
   // JSON-LD structured data — boosts rich snippets in Yandex/Google
@@ -135,11 +122,6 @@ export default function Home() {
           priceCurrency: "RUB",
           unitText: "MONTH",
         },
-      },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        reviewCount: "127",
       },
     },
     {
@@ -192,11 +174,9 @@ export default function Home() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-12">
-            <Button asChild size="lg" className="text-base h-12 px-8">
-              <a href="#lead-form">
-                {t("homePage.ctaDemo")}
-                <ArrowRight className="ml-1 h-4 w-4" />
-              </a>
+            <Button size="lg" className="text-base h-12 px-8" onClick={() => setLeadFormOpen(true)}>
+              Получить коммерческое предложение
+              <ArrowRight className="ml-1 h-4 w-4" />
             </Button>
             <Button
               asChild
@@ -231,19 +211,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Stats */}
-          <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-            {stats.map((s) => (
-              <div key={s.label} className="text-center">
-                <div className="text-2xl md:text-3xl font-bold text-primary">
-                  {s.value}
-                </div>
-                <div className="text-xs md:text-sm text-muted-foreground mt-1">
-                  {s.label}
-                </div>
-              </div>
-            ))}
-          </div>
+
         </div>
       </section>
 
@@ -289,64 +257,6 @@ export default function Home() {
 
       {/* Testimonials */}
       <section className="py-12 px-4"><div className="container mx-auto max-w-4xl space-y-4"><h2 className="text-2xl md:text-3xl font-bold">Сопровождение детей с РАС и ОВЗ</h2><p className="text-muted-foreground leading-relaxed">universum. предназначен в том числе для совместной работы родителей, педагогов и специалистов с детьми с расстройствами аутистического спектра (РАС) и ограниченными возможностями здоровья (ОВЗ). Карточка ребёнка помогает сохранять историю сопровождения, рекомендации и результаты работы.</p><p className="text-sm text-muted-foreground">Поддержка учитывает индивидуальные потребности ребёнка. Решения о специальных условиях и методах принимают специалисты; система не заменяет ПМПК и не ставит диагнозы.</p><div className="flex flex-wrap gap-3"><Button asChild variant="outline"><Link to="/for-parents">Семьям и родителям</Link></Button><Button asChild variant="link"><Link to="/parent-test">Пример родительского теста</Link></Button></div></div></section>
-      <section className="py-12 px-4 bg-muted/30">
-        <div className="container mx-auto max-w-4xl space-y-4">
-          <h2 className="text-2xl md:text-3xl font-bold">От идеи к единому пространству помощи ребёнку</h2>
-          <p className="text-muted-foreground leading-relaxed">Первый прототип universum. создан в 2024 году и представлен в Московском инновационном кластере. Проект возник из практической потребности: объединить разрозненную информацию и наладить взаимодействие родителей, педагогов, психологов и логопедов.</p>
-          <p className="text-muted-foreground leading-relaxed">Автор — Загладин Василий Сергеевич: 15 лет в системе психологической службы Москвы; три проекта получили статус городских информационных систем.</p>
-          <div className="flex flex-wrap gap-3">
-            <Button asChild variant="outline"><Link to="/about">История проекта</Link></Button>
-            <Button asChild variant="link"><Link to="/blog/universum-top-100-kivo-2026">universum. — в топ-100 КИВО 2026</Link></Button>
-          </div>
-        </div>
-      </section>
-      <TestimonialsSection />
-
-      {/* Trust */}
-      <section className="py-16 md:py-20 px-4 bg-muted/30">
-        <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold mb-3">
-              {t("homePage.trust.title")}
-            </h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">
-              {t("homePage.trust.subtitle")}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {trust.map((tr) => (
-              <div
-                key={tr.label}
-                className="flex flex-col items-center text-center p-6 rounded-xl border bg-card"
-              >
-                <tr.icon className="h-8 w-8 text-primary mb-3" />
-                <div className="font-semibold text-sm">{tr.label}</div>
-                <div className="text-xs text-muted-foreground mt-1">{tr.sub}</div>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-3 mt-8">
-            <Button asChild variant="ghost" size="sm">
-              <Link to="/documents">{t("homePage.trust.certification")}</Link>
-            </Button>
-            <Button asChild variant="ghost" size="sm">
-              <Link to="/registry">{t("homePage.trust.registry")}</Link>
-            </Button>
-            <Button asChild variant="ghost" size="sm">
-              <Link to="/privacy-policy">{t("homePage.trust.privacy")}</Link>
-            </Button>
-            <Button asChild variant="ghost" size="sm">
-              <Link to="/legal" className="inline-flex items-center gap-1.5">
-                <Scale className="h-3.5 w-3.5" />
-                Нормативная база
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
       {/* Key features */}
       <section className="py-16 md:py-24 px-4">
         <div className="container mx-auto max-w-6xl">
@@ -429,43 +339,12 @@ export default function Home() {
 
 
       {/* Lead capture form */}
-      <LeadCaptureForm />
+      <LeadCaptureForm open={leadFormOpen} onOpenChange={setLeadFormOpen} />
 
-      {/* Final CTA */}
-      <section className="py-16 md:py-24 px-4">
-        <div className="container mx-auto max-w-4xl">
-          <Card className="border-primary/20 bg-gradient-to-br from-primary/5 via-background to-primary/5 overflow-hidden">
-            <CardContent className="p-10 md:p-16 text-center">
-              <h2 className="text-3xl md:text-5xl font-bold mb-4">
-                {t("homePage.finalCta.title")}
-              </h2>
-              <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
-                {t("homePage.finalCta.subtitle")}
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Button asChild size="lg" className="text-base h-12 px-8">
-                  <a href="#lead-form">
-                    {t("homePage.ctaDemo")}
-                    <ArrowRight className="ml-1 h-4 w-4" />
-                  </a>
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  size="lg"
-                  className="text-base h-12 px-8"
-                >
-                  <Link to="/pricing">{t("homePage.finalCta.pricing")}</Link>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
       </main>
 
       <LandingFooter />
-      <StickyMobileCta />
+      <StickyMobileCta onOpenOffer={() => setLeadFormOpen(true)} />
     </div>
   );
 }

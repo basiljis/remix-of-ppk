@@ -8,8 +8,9 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, CheckCircle2, Send } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 
-export function LeadCaptureForm() {
+export function LeadCaptureForm({ open, onOpenChange }: { open?: boolean; onOpenChange?: (open: boolean) => void } = {}) {
   const { t } = useTranslation("pages");
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
@@ -67,19 +68,11 @@ export function LeadCaptureForm() {
   };
 
   return (
-    <section className="py-16 md:py-24 px-4 bg-muted/30" id="lead-form">
-      <div className="container mx-auto max-w-3xl">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold mb-3">
-            {t("leadForm.title")}
-          </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto">
-            {t("leadForm.subtitle")}
-          </p>
-        </div>
-
-        <Card className="border-primary/20">
-          <CardContent className="p-6 md:p-10">
+    <section className="py-8 px-4 text-center" id="lead-form">
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogTrigger asChild><Button variant="outline">Получить коммерческое предложение</Button></DialogTrigger>
+        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto text-left">
+          <DialogHeader><DialogTitle>{t("leadForm.title")}</DialogTitle><DialogDescription>{t("leadForm.subtitle")}</DialogDescription></DialogHeader>
             {submitted ? (
               <div className="text-center py-10">
                 <CheckCircle2 className="h-14 w-14 text-primary mx-auto mb-4" />
@@ -173,9 +166,8 @@ export function LeadCaptureForm() {
                 </Button>
               </form>
             )}
-          </CardContent>
-        </Card>
-      </div>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

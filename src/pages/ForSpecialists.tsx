@@ -147,7 +147,7 @@ export default function ForSpecialists() {
 
       {/* Hero */}
       <section className="pt-40 pb-16 px-4 bg-gradient-to-br from-orange-500/10 to-orange-600/5">
-        <div className="container mx-auto max-w-4xl">
+        <div className="container mx-auto max-w-6xl">
           <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
             <ChevronLeft className="h-4 w-4" />
             На главную
@@ -188,7 +188,7 @@ export default function ForSpecialists() {
 
       {/* For whom */}
       <section className="py-16 px-4">
-        <div className="container mx-auto max-w-5xl">
+        <div className="container mx-auto max-w-6xl">
           <h2 className="text-2xl font-bold mb-8 text-center">Для кого создана система</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {roles.map((role) => (
@@ -214,7 +214,7 @@ export default function ForSpecialists() {
 
       {/* Features */}
       <section className="py-16 px-4 bg-muted/30">
-        <div className="container mx-auto max-w-5xl">
+        <div className="container mx-auto max-w-6xl">
           <h2 className="text-2xl font-bold mb-8 text-center">Инструменты специалиста</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {features.map((feature) => (
@@ -241,7 +241,7 @@ export default function ForSpecialists() {
 
       {/* Work modes */}
       <section className="py-16 px-4">
-        <div className="container mx-auto max-w-4xl">
+        <div className="container mx-auto max-w-6xl">
           <h2 className="text-2xl font-bold mb-8 text-center">Режимы работы</h2>
           <div className="grid md:grid-cols-2 gap-6">
             <Card className="border-2 border-blue-500/30">
@@ -313,7 +313,7 @@ export default function ForSpecialists() {
 
       {/* FAQ for SEO */}
       <section className="py-16 px-4 bg-muted/30">
-        <div className="container mx-auto max-w-3xl">
+        <div className="container mx-auto max-w-6xl">
           <h2 className="text-2xl font-bold mb-8 text-center">Вопросы и ответы</h2>
           <div className="space-y-4">
             {specialistsFaq.map((item) => (
@@ -333,7 +333,7 @@ export default function ForSpecialists() {
       {/* Бесплатный год */}
       {isFreeYearPromoActive() && (
         <section className="py-16 px-4">
-          <div className="container mx-auto max-w-3xl">
+          <div className="container mx-auto max-w-6xl">
             <Card className="border-2 border-orange-500/30">
               <CardHeader>
                 <Badge className="w-fit bg-orange-600 hover:bg-orange-600 mb-2">Бесплатно</Badge>
@@ -368,7 +368,7 @@ export default function ForSpecialists() {
 
       {/* CTA */}
       <section className="py-16 px-4 bg-orange-500/5">
-        <div className="container mx-auto max-w-2xl text-center">
+        <div className="container mx-auto max-w-6xl text-center">
           <h2 className="text-2xl font-bold mb-4">Начните работу прямо сейчас</h2>
           <p className="text-muted-foreground mb-6">
             Регистрация занимает 2 минуты. После одобрения заявки вы получите полный доступ к системе.

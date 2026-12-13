@@ -158,7 +158,7 @@ export default function ForOrganizations() {
 
       {/* Hero */}
       <section className="pt-40 pb-16 px-4 bg-gradient-to-br from-blue-500/10 to-blue-600/5">
-        <div className="container mx-auto max-w-4xl">
+        <div className="container mx-auto max-w-6xl">
           <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
             <ChevronLeft className="h-4 w-4" />
             На главную
@@ -199,7 +199,7 @@ export default function ForOrganizations() {
 
       {/* Benefits */}
       <section className="py-16 px-4">
-        <div className="container mx-auto max-w-4xl">
+        <div className="container mx-auto max-w-6xl">
           <h2 className="text-2xl font-bold mb-8">Преимущества для организации</h2>
           <div className="grid sm:grid-cols-2 gap-4">
             {benefits.map((benefit) => (
@@ -236,7 +236,7 @@ export default function ForOrganizations() {
 
       {/* Pricing */}
       <section id="pricing" className="py-16 px-4">
-        <div className="container mx-auto max-w-3xl">
+        <div className="container mx-auto max-w-6xl">
           <h2 className="text-2xl font-bold mb-2 text-center">Стоимость подписки</h2>
           {promoActive && (
             <p className="text-center text-sm mb-8">
@@ -291,7 +291,7 @@ export default function ForOrganizations() {
 
       {/* On-premise */}
       <section className="py-16 px-4 bg-muted/30">
-        <div className="container mx-auto max-w-4xl">
+        <div className="container mx-auto max-w-6xl">
           <Card className="border-2 border-primary/20 overflow-hidden">
             <div className="md:flex">
               <div className="md:w-2/3 p-8">
@@ -323,9 +323,6 @@ export default function ForOrganizations() {
                 </ul>
                 <div className="flex flex-col gap-3">
                   <CommercialOfferRequestForm />
-                  <p className="text-xs text-muted-foreground">
-                    Или свяжитесь с нами по email: <a href="mailto:info@profilaktika.site" className="underline hover:text-foreground">info@profilaktika.site</a>
-                  </p>
                 </div>
               </div>
               <div className="md:w-1/3 bg-primary/5 p-8 flex flex-col items-center justify-center text-center">
@@ -354,7 +351,7 @@ export default function ForOrganizations() {
 
       {/* FAQ for SEO */}
       <section className="py-16 px-4">
-        <div className="container mx-auto max-w-3xl">
+        <div className="container mx-auto max-w-6xl">
           <h2 className="text-2xl font-bold mb-8 text-center">Частые вопросы организаций</h2>
           <div className="space-y-4">
             {organizationsFaq.map((item) => (
@@ -373,7 +370,7 @@ export default function ForOrganizations() {
 
       {/* CTA */}
       <section className="py-16 px-4 bg-blue-500/5">
-        <div className="container mx-auto max-w-2xl text-center">
+        <div className="container mx-auto max-w-6xl text-center">
           <h2 className="text-2xl font-bold mb-4">Остались вопросы?</h2>
           <p className="text-muted-foreground mb-6">
             Свяжитесь с нами для получения коммерческого предложения или демонстрации системы

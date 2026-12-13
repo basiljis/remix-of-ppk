@@ -101,7 +101,8 @@ export default function ParentDashboard() {
   const [bookDialogOpen, setBookDialogOpen] = useState(false);
   const [preselectedSpecialistId, setPreselectedSpecialistId] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [activeTab, setActiveTab] = useState("children");
+  const activeTab = searchParams.get("tab") || "children";
+  const setActiveTab = (tab: string) => setSearchParams(previous => { const next = new URLSearchParams(previous); next.set("tab", tab); return next; }, { replace: true });
   const [editChildDialogOpen, setEditChildDialogOpen] = useState(false);
   const [selectedChildForEdit, setSelectedChildForEdit] = useState<ParentChild | null>(null);
   const [recommendationsDialogOpen, setRecommendationsDialogOpen] = useState(false);
