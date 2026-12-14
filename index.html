@@ -21,16 +21,16 @@
       })(window, document);
     </script>
     <!-- /Yandex.Metrika counter -->
-    
+    <meta name="yandex-verification" content="27e252a22c95c69d" />
     <!-- Preconnect to critical origins FIRST for faster LCP -->
     <link rel="preconnect" href="https://oxyjmeslnmhewlpgzlmf.supabase.co" crossorigin />
     <link rel="preconnect" href="https://static.me-talk.ru" crossorigin />
     <link rel="preconnect" href="https://widget.me-talk.ru" crossorigin />
     <link rel="dns-prefetch" href="https://mc.yandex.ru" />
     <link rel="dns-prefetch" href="https://mc.yandex.com" />
-    
+
     <title>universum. Развитие. Для каждого.</title>
-    
+
     <!-- Critical CSS inlined for faster FCP -->
     <style>
       /* Critical above-the-fold styles */
@@ -47,8 +47,14 @@
       /* LCP optimization: ensure text is visible during webfont load */
       body{font-display:swap}
     </style>
-    <meta name="description" content="universum — цифровая платформа для ППк, психологов и логопедов. Протоколы, диагностики, расписание, отчётность. ФЗ‑152, СберОблако.">
-    <meta name="keywords" content="ППк автоматизация, психолого-педагогический консилиум, ЦППМСП, ППМС-центр, протоколы ППк, заключения ППк, образовательные организации Москва, психолог школы, логопед, дефектолог, ФЗ-152, Приказ 666 ДОНМ">
+    <meta
+      name="description"
+      content="universum — цифровая платформа для ППк, психологов и логопедов. Протоколы, диагностики, расписание, отчётность. ФЗ‑152, СберОблако."
+    />
+    <meta
+      name="keywords"
+      content="ППк автоматизация, психолого-педагогический консилиум, ЦППМСП, ППМС-центр, протоколы ППк, заключения ППк, образовательные организации Москва, психолог школы, логопед, дефектолог, ФЗ-152, Приказ 666 ДОНМ"
+    />
     <meta name="author" content="Universum" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://unvrsm.ru/" />
@@ -65,15 +71,15 @@
 
     <!-- Yandex verification -->
     <meta name="yandex-verification" content="b23ab0d8e0c2d2c2" />
-    
+
     <!-- Preload hint for main entry point to start loading earlier -->
     <link rel="modulepreload" href="/src/main.tsx" />
-    
+
     <!-- Third-party scripts loaded only after user interaction to reduce unused JS -->
     <script type="text/javascript">
       (function(w, d) {
         var loaded = { ym: false, talk: false };
-        
+
         // Suppress Yandex Metrika WebSocket errors
         var originalError = w.console.error;
         w.console.error = function() {
@@ -83,13 +89,13 @@
             originalError.apply(w.console, args);
           }
         };
-        
+
         // Основной счётчик 106893944 загружается в первом блоке после отрисовки страницы
         function loadYandex() { /* намеренно пусто: дублирующий счётчик удалён */ }
-        
-        
+
+
         w.TalkMe = w.TalkMe || function(){(w.TalkMe.q = w.TalkMe.q || []).push(arguments);};
-        
+
         function loadTalkMe(i) {
           if (loaded.talk || d.getElementById('supportScript')) return;
           loaded.talk = true;
@@ -100,69 +106,72 @@
           s.onerror = i ? undefined : function(){loadTalkMe(true)};
           (d.head || d.body).appendChild(s);
         }
-        
+
         function loadAll() {
           loadYandex();
           loadTalkMe(false);
           removeListeners();
         }
-        
+
         function removeListeners() {
           ['click','scroll','touchstart','keydown','mousemove'].forEach(function(e) {
             d.removeEventListener(e, loadAll, { passive: true, capture: true });
           });
         }
-        
+
         // Load on first user interaction OR after 8 seconds (whichever comes first)
         ['click','scroll','touchstart','keydown','mousemove'].forEach(function(e) {
           d.addEventListener(e, loadAll, { passive: true, capture: true, once: true });
         });
-        
+
         // Fallback: load after 8 seconds if no interaction
         setTimeout(loadAll, 8000);
       })(window, document);
     </script>
-    
-    <link rel="icon" type="image/png" href="https://storage.googleapis.com/gpt-engineer-file-uploads/aM3YuAo7asbqctPMLwHxfxEea642/uploads/1762158170172-unnamed-4.png">
-    
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://storage.googleapis.com/gpt-engineer-file-uploads/aM3YuAo7asbqctPMLwHxfxEea642/uploads/1762158170172-unnamed-4.png"
+    />
+
     <!-- PWA disabled: stale service workers previously blocked app loading -->
-    <meta name="theme-color" content="#003366">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="universum">
-  
-  
-  
-  
-  <meta property="og:image" content="https://unvrsm.ru/og-image.png">
-  <meta name="twitter:image" content="https://unvrsm.ru/og-image.png">
-  
-  
-  
-  
-  <meta name="twitter:url" content="https://unvrsm.ru/">
-  
-  
-  
-  
-  
-  
-  
-  
-  <meta property="og:title" content="universum. Развитие. Для каждого.">
-  <meta name="twitter:title" content="universum. Развитие. Для каждого.">
-  <meta property="og:description" content="universum — цифровая платформа для ППк, психологов и логопедов. Протоколы, диагностики, расписание, отчётность. ФЗ‑152, СберОблако.">
-  <meta name="twitter:description" content="universum — цифровая платформа для ППк, психологов и логопедов. Протоколы, диагностики, расписание, отчётность. ФЗ‑152, СберОблако.">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"universum.","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://unvrsm.ru/","inLanguage":"ru-RU","description":"Цифровая карточка ребёнка и сопровождение ППк для специалистов, школ, ППМС-центров и родителей.","offers":{"@type":"Offer","price":"330","priceCurrency":"RUB"}}</script>
-</head>
+    <meta name="theme-color" content="#003366" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="universum" />
+
+    <meta property="og:image" content="https://unvrsm.ru/og-image.png" />
+    <meta name="twitter:image" content="https://unvrsm.ru/og-image.png" />
+
+    <meta name="twitter:url" content="https://unvrsm.ru/" />
+
+    <meta property="og:title" content="universum. Развитие. Для каждого." />
+    <meta name="twitter:title" content="universum. Развитие. Для каждого." />
+    <meta
+      property="og:description"
+      content="universum — цифровая платформа для ППк, психологов и логопедов. Протоколы, диагностики, расписание, отчётность. ФЗ‑152, СберОблако."
+    />
+    <meta
+      name="twitter:description"
+      content="universum — цифровая платформа для ППк, психологов и логопедов. Протоколы, диагностики, расписание, отчётность. ФЗ‑152, СберОблако."
+    />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"SoftwareApplication","name":"universum.","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://unvrsm.ru/","inLanguage":"ru-RU","description":"Цифровая карточка ребёнка и сопровождение ППк для специалистов, школ, ППМС-центров и родителей.","offers":{"@type":"Offer","price":"330","priceCurrency":"RUB"}}
+    </script>
+  </head>
 
   <body>
-    <noscript><div><img src="https://mc.yandex.ru/watch/106893944" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <noscript
+      ><div><img src="https://mc.yandex.ru/watch/106893944" style="position:absolute; left:-9999px;" alt="" /></div
+    ></noscript>
     <div id="root">
       <!-- Instant preloader shown before React hydrates -->
       <div class="preloader" id="initial-preloader">
         <div style="text-align:center">
-          <div style="font-size:10px;letter-spacing:0.25em;text-transform:uppercase;opacity:0.8;margin-bottom:24px">universum.</div>
+          <div style="font-size:10px;letter-spacing:0.25em;text-transform:uppercase;opacity:0.8;margin-bottom:24px">
+            universum.
+          </div>
           <div class="preloader-spinner"></div>
         </div>
       </div>
