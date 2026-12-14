@@ -1,42 +1,19 @@
 User-agent: *
-Allow: /
-Allow: /blog
-Allow: /blog/
-Allow: /legal
-Allow: /legal/
-Allow: /guides/
-Allow: /templates
-Allow: /downloads/
-Allow: /zh/
-Allow: /en/
 Disallow: /app
 Disallow: /auth
 Disallow: /register
 Disallow: /parent
-Disallow: /parent-auth
-Disallow: /parent/
-Disallow: /child-playground
-Disallow: /child-workspace
-Disallow: /child-login
+Allow: /parent-test$
+Disallow: /child-
 Disallow: /profile
-Disallow: /child-profile
 Disallow: /reset-password
-Disallow: /install
+Disallow: /install$
 Disallow: /access-status
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&from
 
-# Разрешаем основным поисковикам полный доступ к публичным разделам
-User-agent: Googlebot
-Allow: /
-
-User-agent: YandexBot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Baiduspider
-Allow: /
-Allow: /zh/
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+Disallow: /
 
 Sitemap: https://unvrsm.ru/sitemap.xml
-Host: unvrsm.ru

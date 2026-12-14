@@ -23,6 +23,7 @@ import DevelopmentBlocksComparison from "@/components/blog/DevelopmentBlocksComp
 import BlogComments from "@/components/blog/BlogComments";
 import SptCalendarExport from "@/components/blog/SptCalendarExport";
 import { PrintButton } from "@/components/PrintButton";
+import { ArticleTableDownloads } from "@/components/blog/ArticleTableDownloads";
 
 const INTERACTIVE_SLUGS = new Set(["5-blokov-razvitiya-rebenka"]);
 
@@ -342,6 +343,7 @@ export default function BlogPost() {
                   />
 
                   {hasSptTimeline && <SptCalendarExport />}
+                  <ArticleTableDownloads html={localized.content} slug={post.slug} />
 
                   {slug && INTERACTIVE_SLUGS.has(slug) && (
                     <DevelopmentBlocksComparison />

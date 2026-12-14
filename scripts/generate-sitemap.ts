@@ -3,9 +3,9 @@
  * Статические маршруты + все опубликованные статьи и новости блога из Supabase.
  * Запускается автоматически перед `vite dev` и `vite build` (predev/prebuild).
  */
-import { writeFileSync } from "fs";
 import { resolve } from "path";
 import { legalSections, getLegalDocumentPath } from "../src/data/legalSections";
+import { fetchWithRetries, writeSitemapWhenAvailable } from "./sitemap-fetch";
 
 const BASE_URL = "https://unvrsm.ru";
 const LANGS = ["ru", "en", "zh"] as const;
@@ -46,16 +46,13 @@ const staticEntries: Entry[] = [
   ...legalSections.flatMap(section => section.docs.map(doc => ({ path: getLegalDocumentPath(section.id, doc), changefreq: "monthly", priority: "0.6" }))),
 ];
 
-async function fetchPosts(): Promise<Entry[]> {
+async function fetchPosts(): Promise<Entry[] | null> {
   const url =
     `${SUPABASE_URL}/rest/v1/blog_posts` +
     `?select=slug,category,published_at,updated_at&published=eq.true&order=published_at.desc&limit=1000`;
-  try {
-    const res = await fetch(url, {
-      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const rows = (await res.json()) as Array<{
+    const data = await fetchWithRetries(url, { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` });
+    if (data === null) return null;
+    const rows = data as Array<{
       slug: string;
       category: string;
       published_at: string | null;
@@ -70,10 +67,6 @@ async function fetchPosts(): Promise<Entry[]> {
         priority: r.category === "news" ? "0.7" : "0.8",
         lastmod: (r.updated_at || r.published_at || undefined)?.slice(0, 10),
       }));
-  } catch (e) {
-    console.warn("[sitemap] Не удалось получить статьи блога:", (e as Error).message);
-    return [];
-  }
 }
 
 function localizedPath(lang: string, path: string) {
@@ -103,7 +96,7 @@ function renderUrl(e: Entry) {
 }
 
 const posts = await fetchPosts();
-const entries = [...staticEntries, ...posts];
+const entries = [...staticEntries, ...(posts || [])];
 
 const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
@@ -112,5 +105,8 @@ const xml = [
   "</urlset>",
 ].join("\n");
 
-writeFileSync(resolve("public/sitemap.xml"), xml + "\n");
-console.log(`sitemap.xml обновлён: ${entries.length} записей (статей блога: ${posts.length})`);
+if (writeSitemapWhenAvailable(resolve("public/sitemap.xml"), xml + "\n", posts !== null)) {
+  console.log(`sitemap.xml обновлён: ${entries.length} записей (статей блога: ${posts?.length || 0})`);
+} else {
+  console.warn("[sitemap] API недоступен после трёх попыток. Предыдущая карта сайта сохранена.");
+}

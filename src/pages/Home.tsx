@@ -151,7 +151,7 @@ export default function Home() {
 
       <main>
       {/* Hero */}
-      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 px-4 overflow-hidden">
+      <section className="relative pt-24 pb-6 md:pt-32 md:pb-8 px-4 overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-primary/5 via-background to-background" />
         <div className="absolute top-20 left-1/2 -translate-x-1/2 -z-10 h-[400px] w-[800px] rounded-full bg-primary/10 blur-3xl" />
 
@@ -161,7 +161,7 @@ export default function Home() {
             {t("homePage.badge")}
           </div>
 
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 min-h-[1.2em]">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-4 min-h-[1.2em]">
             {t("homePage.heroTitle1")}{" "}
             <Typewriter
               words={(t("homePage.heroRotating", { returnObjects: true }) as string[]) || [t("homePage.heroTitle2")]}
@@ -169,11 +169,11 @@ export default function Home() {
             />
           </h1>
 
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-6">
             {t("homePage.heroSubtitle")}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-12">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
             <Button size="lg" className="text-base h-12 px-8" onClick={() => setLeadFormOpen(true)}>
               Получить коммерческое предложение
               <ArrowRight className="ml-1 h-4 w-4" />
@@ -216,9 +216,9 @@ export default function Home() {
       </section>
 
       {/* 3 Audiences */}
-      <section className="py-16 md:py-24 px-4">
+      <section className="py-6 md:py-8 px-4">
         <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-12">
+          <div className="text-center mb-6">
             <h2 className="text-3xl md:text-4xl font-bold mb-3">
               {t("homePage.audiences.title")}
             </h2>
@@ -255,12 +255,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-12 px-4"><div className="container mx-auto max-w-4xl space-y-4"><h2 className="text-2xl md:text-3xl font-bold">Сопровождение детей с РАС и ОВЗ</h2><p className="text-muted-foreground leading-relaxed">universum. предназначен в том числе для совместной работы родителей, педагогов и специалистов с детьми с расстройствами аутистического спектра (РАС) и ограниченными возможностями здоровья (ОВЗ). Карточка ребёнка помогает сохранять историю сопровождения, рекомендации и результаты работы.</p><p className="text-sm text-muted-foreground">Поддержка учитывает индивидуальные потребности ребёнка. Решения о специальных условиях и методах принимают специалисты; система не заменяет ПМПК и не ставит диагнозы.</p><div className="flex flex-wrap gap-3"><Button asChild variant="outline"><Link to="/for-parents">Семьям и родителям</Link></Button><Button asChild variant="link"><Link to="/parent-test">Пример родительского теста</Link></Button></div></div></section>
       {/* Key features */}
-      <section className="py-16 md:py-24 px-4">
+      <section className="py-6 md:py-8 px-4">
         <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-12">
+          <div className="text-center mb-6">
             <h2 className="text-3xl md:text-4xl font-bold mb-3">
               {t("homePage.features.title")}
             </h2>
@@ -285,7 +283,7 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="text-center mt-10">
+          <div className="text-center mt-6">
             <Button asChild variant="outline" size="lg">
               <Link to="/features">
                 {t("homePage.features.all")}
@@ -297,9 +295,9 @@ export default function Home() {
       </section>
 
       {/* Partners */}
-      <section className="py-16 px-4">
+      <section className="py-8 px-4">
         <div className="container mx-auto max-w-4xl">
-          <div className="text-center mb-10">
+          <div className="text-center mb-6">
             <h2 className="text-2xl font-bold mb-2">{t("homePage.partners.title")}</h2>
             <p className="text-muted-foreground">{t("homePage.partners.subtitle")}</p>
           </div>
