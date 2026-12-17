@@ -3,8 +3,11 @@ import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 import { brokeredPreviewStorage } from './previewAuthStorage';
 
-const SUPABASE_URL = "https://oxyjmeslnmhewlpgzlmf.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_D2Q46JS6yyk_xJTkW2BIdw_x0t0sxOl";
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+  throw new Error("Не настроено подключение к API: задайте VITE_SUPABASE_URL и VITE_SUPABASE_PUBLISHABLE_KEY перед сборкой.");
+}
 
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
@@ -12,7 +15,7 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_D2Q46JS6yyk_xJTkW2BIdw_x0t0sxOl
 export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
     storage: brokeredPreviewStorage(),
-    persistSession: true,
-    autoRefreshToken: true,
+    persistSession: !import.meta.env.SSR,
+    autoRefreshToken: !import.meta.env.SSR,
   }
 });

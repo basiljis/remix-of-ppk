@@ -5,6 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import LandingFooter from "@/components/LandingFooter";
 import { PublicNavbar } from "@/components/PublicNavbar";
 import { useSeoMeta } from "@/hooks/useSeoMeta";
+import parentImage from "@/assets/parent-support.webp.asset.json";
+import { projectAsset } from "@/lib/projectAsset";
 import { 
   Baby, Calendar, ClipboardList, FileText, 
   Bell, CheckCircle, ArrowRight, ChevronLeft,
@@ -146,7 +148,7 @@ export default function ForParents() {
       <PublicNavbar currentPage="parents" />
 
       {/* Hero */}
-      <section className="pt-40 pb-16 px-4 bg-gradient-to-br from-pink-500/10 to-pink-600/5">
+      <section className="pt-28 lg:pt-36 pb-8 px-4 bg-background">
         <div className="container mx-auto max-w-6xl">
           <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
             <ChevronLeft className="h-4 w-4" />
@@ -190,6 +192,7 @@ export default function ForParents() {
               Личный кабинет родителя полностью бесплатен
             </span>
           </div>
+          <img src={projectAsset(parentImage)} alt="Мама с ребёнком: дневник, наблюдения, рекомендации, прогресс и консультации" width="1360" height="768" className="mx-auto mt-6 w-full max-w-3xl h-auto" />
         </div>
       </section>
 

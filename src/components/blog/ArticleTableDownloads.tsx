@@ -5,6 +5,7 @@ import { downloadArticleCsv } from "@/lib/articleCsv";
 
 export function ArticleTableDownloads({ html, slug }: { html: string; slug: string }) {
   const tables = useMemo(() => {
+    if (typeof DOMParser === "undefined") return [];
     const document = new DOMParser().parseFromString(html, "text/html");
     return Array.from(document.querySelectorAll("table")).map(table => ({ title: table.caption?.textContent?.trim(), rows: Array.from(table.rows).map(row => Array.from(row.cells).map(cell => cell.textContent?.trim() || "")) }));
   }, [html]);

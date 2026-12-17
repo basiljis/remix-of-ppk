@@ -43,7 +43,7 @@ void i18n
     }
 
     // Auto-detect Chinese based on GeoIP if no language is set in localStorage
-    if (!localStorage.getItem("i18nextLng")) {
+    if (typeof localStorage !== "undefined" && !localStorage.getItem("i18nextLng")) {
       try {
         const response = await fetch("https://ipapi.co/json/");
         const data = await response.json();
