@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { PublicNavbar } from "@/components/PublicNavbar";
 import LandingFooter from "@/components/LandingFooter";
+import { useSeoMeta } from "@/hooks/useSeoMeta";
 import { ScrollText, ChevronRight, Download } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

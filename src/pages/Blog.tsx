@@ -178,19 +178,6 @@ export default function Blog({ initialPosts }: { initialPosts?: BlogPost[] } = {
           </div>
         </header>
 
-        <div className="mb-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
-          {[
-            { icon: FileText, label: isEn ? "Articles" : "Статей", value: posts.length },
-            { icon: Eye, label: isEn ? "Views" : "Просмотров", value: totalViews },
-            { icon: Users, label: isEn ? "Unique visitors" : "Уникальных читателей", value: uniqueVisitors },
-            { icon: ThumbsUp, label: isEn ? "Helpful votes" : "Оценок «полезно»", value: likesTotal },
-          ].map(({ icon: Icon, label, value }) => (
-            <span key={label} className="inline-flex items-center gap-1.5"><Icon className="h-3.5 w-3.5" />{label}: <span className="tabular-nums">{value.toLocaleString(isEn ? "en-US" : "ru-RU")}</span></span>
-          ))}
-        </div>
-
-
-
         <div className="mb-8 flex flex-col md:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
@@ -420,6 +407,17 @@ export default function Blog({ initialPosts }: { initialPosts?: BlogPost[] } = {
             ))}
           </div>
         </section>
+
+        <div className="mt-8 pt-6 border-t flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
+          {[
+            { icon: FileText, label: isEn ? "Articles" : "Статей", value: posts.length },
+            { icon: Eye, label: isEn ? "Views" : "Просмотров", value: totalViews },
+            { icon: Users, label: isEn ? "Unique visitors" : "Уникальных читателей", value: uniqueVisitors },
+            { icon: ThumbsUp, label: isEn ? "Helpful votes" : "Оценок «полезно»", value: likesTotal },
+          ].map(({ icon: Icon, label, value }) => (
+            <span key={label} className="inline-flex items-center gap-1.5"><Icon className="h-3.5 w-3.5" />{label}: <span className="tabular-nums">{value.toLocaleString(isEn ? "en-US" : "ru-RU")}</span></span>
+          ))}
+        </div>
 
         <Dialog open={!!selectedNews} onOpenChange={(open) => !open && setSelectedNews(null)}>
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
