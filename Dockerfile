@@ -29,9 +29,12 @@ ENV NODE_OPTIONS=--max-old-space-size=4096
 ARG VITE_SUPABASE_URL=https://api.unvrsm.ru
 ARG VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_D2Q46JS6yyk_xJTkW2BIdw_x0t0sxOl
 ARG VITE_SUPABASE_PROJECT_ID=oxyjmeslnmhewlpgzlmf
+# Статические страницы читают независимый Supabase, а не прокси пересобираемого сайта.
+ARG SUPABASE_BUILD_URL=https://oxyjmeslnmhewlpgzlmf.supabase.co
 ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL
 ENV VITE_SUPABASE_PUBLISHABLE_KEY=$VITE_SUPABASE_PUBLISHABLE_KEY
 ENV VITE_SUPABASE_PROJECT_ID=$VITE_SUPABASE_PROJECT_ID
+ENV SUPABASE_BUILD_URL=$SUPABASE_BUILD_URL
 
 RUN npm run build
 

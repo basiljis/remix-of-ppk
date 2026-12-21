@@ -1,16 +1,18 @@
 /**
  * Генерация public/sitemap.xml.
  * Статические маршруты + все опубликованные статьи и новости блога из Supabase.
- * Запускается автоматически перед `vite dev` и `vite build` (predev/prebuild).
+ * Запускается автоматически перед `vite dev` (predev).
+ * Production-карту создаёт scripts/prerender.ts после успешного рендера всех страниц.
  */
 import { resolve } from "path";
 import { legalSections, getLegalDocumentPath } from "../src/data/legalSections";
+import { getBuildSupabaseUrl } from "./build-api";
 import { fetchWithRetries, writeSitemapWhenAvailable } from "./sitemap-fetch";
 
 const BASE_URL = "https://unvrsm.ru";
 const LANGS = ["ru", "en", "zh"] as const;
 
-const SUPABASE_URL = process.env.VITE_SUPABASE_URL || "https://oxyjmeslnmhewlpgzlmf.supabase.co";
+const SUPABASE_URL = getBuildSupabaseUrl();
 const SUPABASE_KEY =
   process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im94eWptZXNsbm1oZXdscGd6bG1mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQzMjE2MjEsImV4cCI6MjA2OTg5NzYyMX0.zqNt8Zj0ktRLY1HBKelEYJ0gXaLkyIc4l6PAwMod7Co";

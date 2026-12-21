@@ -135,8 +135,11 @@ add_header Cache-Control "no-store" always;
 VITE_SUPABASE_URL="https://api.unvrsm.ru"
 VITE_SUPABASE_PUBLISHABLE_KEY="<анон-ключ Supabase>"
 VITE_SUPABASE_PROJECT_ID="<ref>"
+SUPABASE_BUILD_URL="https://<ref>.supabase.co"
 ```
 `PUBLISHABLE_KEY` — это **анон**-ключ, его можно класть в код. `service_role` — никогда во фронт.
+
+`VITE_SUPABASE_URL` использует только браузерное приложение. Статическая генерация при сборке обращается к `SUPABASE_BUILD_URL` напрямую в Supabase: прокси `api.unvrsm.ru` в этот момент может быть остановлен вместе со старой версией сайта. Для production-карты сайта отдельный HTTP-запрос перед сборкой не выполняется: `scripts/prerender.ts` создаёт её из уже полученных статей после успешного рендера всех страниц.
 
 ### 4.2. Клиент
 В `src/integrations/supabase/client.ts` URL читается из `import.meta.env.VITE_SUPABASE_URL`. Это и есть рычаг переключения между прямым `*.supabase.co` (dev) и `api.unvrsm.ru` (prod).
@@ -150,6 +153,7 @@ app:
       VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
       VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY}
       VITE_SUPABASE_PROJECT_ID: ${VITE_SUPABASE_PROJECT_ID}
+      SUPABASE_BUILD_URL: ${SUPABASE_BUILD_URL:-https://oxyjmeslnmhewlpgzlmf.supabase.co}
 ```
 
 ### 4.4. Настройки Supabase Auth (Dashboard)
@@ -196,6 +200,7 @@ https://unvrsm.ru/?bypass_maintenance=1
    - `VITE_SUPABASE_URL=https://api.unvrsm.ru`
    - `VITE_SUPABASE_PUBLISHABLE_KEY=...`
    - `VITE_SUPABASE_PROJECT_ID=...`
+   - `SUPABASE_BUILD_URL=https://oxyjmeslnmhewlpgzlmf.supabase.co` (этот адрес уже задан по умолчанию)
 5. **Healthcheck**: `GET /__edge_health` → `200 ok`.
 6. **DNS** у регистратора:
    - `A    unvrsm.ru        → <IP Timeweb>`

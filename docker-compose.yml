@@ -28,6 +28,7 @@ services:
         VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
         VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY}
         VITE_SUPABASE_PROJECT_ID: ${VITE_SUPABASE_PROJECT_ID}
+        SUPABASE_BUILD_URL: ${SUPABASE_BUILD_URL:-https://oxyjmeslnmhewlpgzlmf.supabase.co}
     expose:
       - "8080"
     restart: unless-stopped

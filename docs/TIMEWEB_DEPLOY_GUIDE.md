@@ -41,6 +41,7 @@
 VITE_SUPABASE_URL="https://your-project.supabase.co"
 VITE_SUPABASE_PUBLISHABLE_KEY="your-anon-key"
 VITE_SUPABASE_PROJECT_ID="your-project-id"
+SUPABASE_BUILD_URL="https://your-project.supabase.co"
 ```
 
 **Важно**: `VITE_SUPABASE_PUBLISHABLE_KEY` — это **публичный** anon-ключ, его можно хранить в коде. `service_role` ключ **никогда** не попадает во фронтенд.
@@ -58,6 +59,7 @@ app:
       VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
       VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY}
       VITE_SUPABASE_PROJECT_ID: ${VITE_SUPABASE_PROJECT_ID}
+      SUPABASE_BUILD_URL: ${SUPABASE_BUILD_URL:-https://oxyjmeslnmhewlpgzlmf.supabase.co}
 ```
 
 ### 3.3. Где хранить секреты
