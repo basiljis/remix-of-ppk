@@ -1,6 +1,8 @@
 import { PublicNavbar } from "@/components/PublicNavbar";
+import { useSeoMeta } from "@/hooks/useSeoMeta";
 
 export default function PrivacyPolicy() {
+  useSeoMeta({ title: "Политика конфиденциальности — universum.", description: "Порядок обработки персональных данных пользователей платформы universum., цели обработки, защита информации и права пользователей.", canonical: "/privacy-policy" });
   return (
     <div className="min-h-screen bg-background">
       <PublicNavbar currentPage="privacy" />

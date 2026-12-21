@@ -1,8 +1,9 @@
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
+import { PrerenderContext } from "@/lib/prerenderContext";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 
-interface SeoMeta {
+export interface SeoMeta {
   title: string;
   description: string;
   canonical?: string;
@@ -43,6 +44,8 @@ export function useSeoMeta({
 }: SeoMeta) {
   const { i18n } = useTranslation();
   const location = useLocation();
+  const prerender = useContext(PrerenderContext);
+  if (prerender) prerender.meta = { title, description, canonical, keywords, ogTitle, ogDescription, ogImage, ogType, article, noIndex, jsonLd, locale };
 
   useEffect(() => {
     // Title

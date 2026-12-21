@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import LandingFooter from "@/components/LandingFooter";
 import { PublicNavbar } from "@/components/PublicNavbar";
 import { useSeoMeta } from "@/hooks/useSeoMeta";
-import parentImage from "@/assets/parent-support.webp.asset.json";
+import parentImage from "@/assets/parent-clean.webp.asset.json";
 import { projectAsset } from "@/lib/projectAsset";
 import { 
   Baby, Calendar, ClipboardList, FileText, 
@@ -193,6 +193,7 @@ export default function ForParents() {
             </span>
           </div>
           <img src={projectAsset(parentImage)} alt="Мама с ребёнком: дневник, наблюдения, рекомендации, прогресс и консультации" width="1360" height="768" className="mx-auto mt-6 w-full max-w-3xl h-auto" />
+          <p className="mt-4 text-center text-muted-foreground">Дневник и наблюдения помогают замечать изменения, рекомендации — поддерживать ребёнка дома, а консультации — обсуждать прогресс со специалистами.</p>
         </div>
       </section>
 

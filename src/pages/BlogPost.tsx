@@ -55,14 +55,14 @@ function withHeadingIds(html: string): { html: string; headings: Heading[] } {
   return { html: out, headings };
 }
 
-export default function BlogPost() {
+export default function BlogPost({ initialPost }: { initialPost?: BlogPostType } = {}) {
   const { t, i18n } = useTranslation("pages");
   const lang = i18n.resolvedLanguage || i18n.language || "ru";
   const isEn = lang.toLowerCase().startsWith("en");
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const [post, setPost] = useState<BlogPostType | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [post, setPost] = useState<BlogPostType | null>(initialPost || null);
+  const [loading, setLoading] = useState(!initialPost);
   const [progress, setProgress] = useState(0);
   const [related, setRelated] = useState<BlogPostType[]>([]);
   const [copied, setCopied] = useState(false);

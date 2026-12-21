@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -7,8 +6,7 @@ import { PublicNavbar } from "@/components/PublicNavbar";
 import LandingFooter from "@/components/LandingFooter";
 import { useSeoMeta } from "@/hooks/useSeoMeta";
 import { FaqSection, homeFaqItems } from "@/components/home/FaqSection";
-import { LeadCaptureForm } from "@/components/home/LeadCaptureForm";
-import { StickyMobileCta } from "@/components/home/StickyMobileCta";
+import { FreeYearDialog } from "@/components/home/FreeYearDialog";
 import { Typewriter } from "@/components/home/Typewriter";
 import { DevelopmentOverview } from "@/components/home/DevelopmentOverview";
 
@@ -31,7 +29,6 @@ import {
 
 export default function Home() {
   const { t, i18n } = useTranslation("pages");
-  const [leadFormOpen, setLeadFormOpen] = useState(false);
 
   const audiences = [
     {
@@ -175,10 +172,6 @@ export default function Home() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
-            <Button size="lg" className="text-base h-12 px-8" onClick={() => setLeadFormOpen(true)}>
-              Получить коммерческое предложение
-              <ArrowRight className="ml-1 h-4 w-4" />
-            </Button>
             <Button
               asChild
               variant="outline"
@@ -189,34 +182,13 @@ export default function Home() {
             </Button>
           </div>
 
-          {/* Free year for private specialists */}
-          <div className="max-w-3xl mx-auto mb-4 rounded-xl border border-primary/30 bg-primary/5 p-4 md:p-5 text-left">
-            <div className="flex flex-col md:flex-row md:items-center gap-3">
-              <div className="flex-1">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="inline-flex items-center rounded-full bg-primary text-primary-foreground text-[11px] font-semibold px-2 py-0.5">
-                    {t("homePage.freeYear.badge")}
-                  </span>
-                  <span className="font-semibold">{t("homePage.freeYear.title")}</span>
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  {t("homePage.freeYear.text")}
-                </p>
-              </div>
-              <Button asChild variant="secondary" className="shrink-0">
-                <Link to="/blog/besplatnyj-god-dlya-pedagogov-vne-organizacii">
-                  {t("homePage.freeYear.cta")}
-                  <ArrowRight className="ml-1 h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-          </div>
 
 
         </div>
       </section>
 
       {/* 3 Audiences */}
+      <DevelopmentOverview />
       <section className="py-6 md:py-8 px-4">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-6">
@@ -296,7 +268,6 @@ export default function Home() {
       </section>
 
       {/* Partners */}
-      <DevelopmentOverview />
       <section className="py-8 px-4">
         <div className="container mx-auto max-w-4xl">
           <div className="text-center mb-6">
@@ -338,13 +309,11 @@ export default function Home() {
 
 
 
-      {/* Lead capture form */}
-      <LeadCaptureForm open={leadFormOpen} onOpenChange={setLeadFormOpen} />
 
       </main>
 
       <LandingFooter />
-      <StickyMobileCta onOpenOffer={() => setLeadFormOpen(true)} />
+      <FreeYearDialog />
     </div>
   );
 }

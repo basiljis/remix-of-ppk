@@ -22,12 +22,12 @@ import { ALL_GUIDE_LINKS } from "@/data/extraGuides";
 const PAGE_SIZE = 6;
 const BASE_URL = "https://unvrsm.ru";
 
-export default function Blog() {
+export default function Blog({ initialPosts }: { initialPosts?: BlogPost[] } = {}) {
   const { t, i18n } = useTranslation("pages");
   const lang = i18n.resolvedLanguage || i18n.language || "ru";
   const isEn = lang.toLowerCase().startsWith("en");
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [posts, setPosts] = useState<BlogPost[]>(initialPosts || []);
+  const [loading, setLoading] = useState(!initialPosts);
   const [q, setQ] = useState("");
   const [category, setCategory] = useState<BlogCategory | "all">("all");
   const [page, setPage] = useState(1);

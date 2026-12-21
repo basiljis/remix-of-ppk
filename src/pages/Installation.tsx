@@ -152,6 +152,7 @@ universum. обрабатывает сведения о состоянии зд�
 ];
 
 export default function Installation() {
+  useSeoMeta({ title: "Документация для установки ПО — universum.", description: "Документация для установки universum. в образовательной организации: инфраструктура, развёртывание и сопровождение системы.", canonical: "/installation" });
   const [selectedDoc, setSelectedDoc] = useState<typeof documentationItems[0] | null>(null);
 
   return (

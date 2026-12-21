@@ -17,7 +17,7 @@ export function FaqSection() {
   const items = t("faq.items", { returnObjects: true }) as FaqItem[];
 
   return (
-    <section className="py-6 md:py-8 px-4 bg-muted/30" id="faq">
+    <section className="mt-8 border-t py-8 md:py-10 px-4 bg-muted/30" id="faq">
       <div className="container mx-auto max-w-3xl">
         <div className="text-center mb-6">
           <h2 className="text-3xl md:text-4xl font-bold mb-3">{t("faq.title")}</h2>

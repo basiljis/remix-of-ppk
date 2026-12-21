@@ -6,7 +6,7 @@ import LandingFooter from "@/components/LandingFooter";
 import { PublicNavbar } from "@/components/PublicNavbar";
 import { useSeoMeta } from "@/hooks/useSeoMeta";
 import { formatFreeYearDeadline, isFreeYearPromoActive } from "@/lib/promo";
-import specialistImage from "@/assets/specialist-work.webp.asset.json";
+import specialistImage from "@/assets/specialist-clean.webp.asset.json";
 import { projectAsset } from "@/lib/projectAsset";
 import { 
   GraduationCap, ClipboardList, Calendar, FileText, 
@@ -186,6 +186,7 @@ export default function ForSpecialists() {
             </Link>
           </div>
           <img src={projectAsset(specialistImage)} alt="Педагог: диагностика, протоколы ППк, планы развития, динамика и отчёты" width="1360" height="768" className="mx-auto mt-6 w-full max-w-3xl h-auto" />
+          <p className="mt-4 text-center text-muted-foreground">Диагностика и протоколы ППк, индивидуальные планы развития, наблюдение за динамикой и отчёты — в одном кабинете специалиста.</p>
         </div>
       </section>
 

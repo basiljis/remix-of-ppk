@@ -2,3 +2,5 @@
 - Keep contact submissions behind the validated submit_contact_request RPC; only administrators read contact_requests, so public visitors cannot read other messages.
 - Manual signup organizations are created unpublished through create_registration_organization and always use pending access requests; typing a name must not grant organization access.
 - Auth entry selection uses /register?tab=login and preserves tab/mode in URL parameters; selecting a cabinet never assigns a permission or role.
+- Docker production builds prerender the shared public React pages without a browser; fail incomplete releases and cap pages so public content and metadata stay consistent.
+- Self-hosted production uses the environment-configured API proxy; preserve the single client and preview session broker.

@@ -7,7 +7,7 @@ import { PublicNavbar } from "@/components/PublicNavbar";
 import { CommercialOfferRequestForm } from "@/components/CommercialOfferRequestForm";
 import { useSeoMeta } from "@/hooks/useSeoMeta";
 import { ORG_BASE_PRICES, getOrgPrice, isOrgPromoActive, formatPromoDeadline } from "@/lib/promo";
-import organizationImage from "@/assets/organization-team.webp.asset.json";
+import organizationImage from "@/assets/organization-clean.webp.asset.json";
 import { projectAsset } from "@/lib/projectAsset";
 import { 
   Building2, Users, ClipboardList, Calendar, BarChart3, 
@@ -197,6 +197,8 @@ export default function ForOrganizations() {
             </Link>
           </div>
           <img src={projectAsset(organizationImage)} alt="Образовательная организация: команда, единая система, отчёты, аналитика и безопасность" width="1360" height="768" className="mx-auto mt-6 w-full max-w-3xl h-auto" />
+          <p className="mt-4 text-center text-muted-foreground">Единое пространство для команды: согласованная работа специалистов, отчёты и аналитика с разграничением доступа к информации.</p>
+          <div className="mt-6 mx-auto max-w-sm"><CommercialOfferRequestForm /></div>
         </div>
       </section>
 
