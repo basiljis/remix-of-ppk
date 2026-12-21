@@ -7,7 +7,7 @@ import { PublicNavbar } from "@/components/PublicNavbar";
 import { CommercialOfferRequestForm } from "@/components/CommercialOfferRequestForm";
 import { useSeoMeta } from "@/hooks/useSeoMeta";
 import { ORG_BASE_PRICES, getOrgPrice, isOrgPromoActive, formatPromoDeadline } from "@/lib/promo";
-import organizationImage from "@/assets/organization-clean.webp.asset.json";
+import organizationImage from "@/assets/organization-team.webp.asset.json";
 import { projectAsset } from "@/lib/projectAsset";
 import { 
   Building2, Users, ClipboardList, Calendar, BarChart3, 
@@ -197,7 +197,6 @@ export default function ForOrganizations() {
             </Link>
           </div>
           <img src={projectAsset(organizationImage)} alt="Образовательная организация: команда, единая система, отчёты, аналитика и безопасность" width="1360" height="768" className="mx-auto mt-6 w-full max-w-3xl h-auto" />
-          <p className="mt-4 text-center text-muted-foreground">Единое пространство для команды: согласованная работа специалистов, отчёты и аналитика с разграничением доступа к информации.</p>
           <div className="mt-6 mx-auto max-w-sm"><CommercialOfferRequestForm /></div>
         </div>
       </section>
@@ -244,12 +243,12 @@ export default function ForOrganizations() {
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-2xl font-bold mb-2 text-center">Стоимость подписки</h2>
           {promoActive && (
-            <p className="text-center text-sm mb-8">
+            <div className="text-center text-sm mb-8">
               <Badge className="bg-orange-600 hover:bg-orange-600">−50%</Badge>{" "}
               <span className="text-muted-foreground">
                 скидка для организаций при оформлении подписки до {formatPromoDeadline()}
               </span>
-            </p>
+            </div>
           )}
           <div className="grid md:grid-cols-2 gap-6">
             {pricing.map((plan) => (

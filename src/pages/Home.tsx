@@ -271,8 +271,7 @@ export default function Home() {
       <section className="py-8 px-4">
         <div className="container mx-auto max-w-4xl">
           <div className="text-center mb-6">
-            <h2 className="text-3xl md:text-4xl font-bold mb-3">{t("homePage.partners.title")}</h2>
-            <p className="text-muted-foreground">{t("homePage.partners.subtitle")}</p>
+            <h2 className="text-3xl md:text-4xl font-bold">{t("homePage.partners.title")}</h2>
           </div>
 
           <div className="flex flex-wrap justify-center items-center gap-12 md:gap-16">

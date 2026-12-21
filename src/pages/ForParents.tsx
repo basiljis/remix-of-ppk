@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import LandingFooter from "@/components/LandingFooter";
 import { PublicNavbar } from "@/components/PublicNavbar";
 import { useSeoMeta } from "@/hooks/useSeoMeta";
-import parentImage from "@/assets/parent-clean.webp.asset.json";
+import parentImage from "@/assets/parent-support.webp.asset.json";
 import { projectAsset } from "@/lib/projectAsset";
 import { 
   Baby, Calendar, ClipboardList, FileText, 
@@ -17,40 +17,47 @@ const features = [
   {
     icon: Target,
     title: "Подбор специалиста",
-    description: "Система рекомендует педагогов на основе результатов диагностики — точно по проблематике вашего ребёнка.",
+    description: "Найдите педагога под конкретный запрос семьи и сначала познакомьтесь с его профилем.",
+    details: ["Поиск по направлению поддержки", "Выбор организации или специалиста", "Описание, образование и опыт в профиле"],
     isNew: true
   },
   {
     icon: Calendar,
     title: "Запись на консультацию",
-    description: "Выбирайте удобное время для встречи со специалистом. Поиск по организациям, направлениям работы или конкретным педагогам."
+    description: "Выберите удобное время и сохраняйте информацию о встречах в личном кабинете.",
+    details: ["Свободные дата и время", "Сведения о предстоящих встречах", "Напоминания о консультациях"]
   },
   {
     icon: ClipboardList,
     title: "Тесты развития",
-    description: "Проходите диагностические тесты для оценки развития ребёнка. Результаты доступны специалистам по вашему согласию."
+    description: "Отвечайте на вопросы в спокойном темпе и возвращайтесь к результатам в кабинете.",
+    details: ["Материалы с учётом возраста", "Понятное представление результатов", "Доступ специалисту только с вашего согласия"]
   },
   {
     icon: Gamepad2,
-    title: "Игровая ребёнка",
-    description: "Развивающие игры и упражнения, подобранные под возраст ребёнка, с отслеживанием прогресса.",
+    title: "Развивающие игры",
+    description: "Поддерживайте развитие дома с помощью коротких упражнений и игровых заданий.",
+    details: ["Задания по пяти блокам развития", "Упражнения для разного возраста", "Отметки о прогрессе ребёнка"],
     isNew: true
   },
   {
     icon: Bell,
     title: "Уведомления",
-    description: "Получайте напоминания о предстоящих занятиях, готовых протоколах и рекомендациях."
+    description: "Получайте важные новости о сопровождении, не проверяя каждый раздел вручную.",
+    details: ["Предстоящие занятия и встречи", "Новые рекомендации специалистов", "Готовые документы и результаты"]
   },
   {
     icon: BookOpen,
     title: "Библиотека материалов",
-    description: "Статьи и рекомендации, подобранные для возраста и особенностей развития вашего ребёнка.",
+    description: "Используйте материалы, которые помогают лучше понять ребёнка и применять рекомендации дома.",
+    details: ["Статьи и практические руководства", "Чек-листы для повседневных ситуаций", "Материалы о развитии и сопровождении"],
     isNew: true
   },
   {
     icon: Shield,
     title: "Защита данных",
-    description: "Вы контролируете, какую информацию видят специалисты. Полное соответствие ФЗ-152."
+    description: "Управляйте доступом к сведениям о ребёнке и передавайте их только участникам сопровождения.",
+    details: ["Согласие на доступ специалистов", "Разграничение доступа по организации", "Хранение и защита данных в РФ"]
   }
 ];
 
@@ -193,7 +200,6 @@ export default function ForParents() {
             </span>
           </div>
           <img src={projectAsset(parentImage)} alt="Мама с ребёнком: дневник, наблюдения, рекомендации, прогресс и консультации" width="1360" height="768" className="mx-auto mt-6 w-full max-w-3xl h-auto" />
-          <p className="mt-4 text-center text-muted-foreground">Дневник и наблюдения помогают замечать изменения, рекомендации — поддерживать ребёнка дома, а консультации — обсуждать прогресс со специалистами.</p>
         </div>
       </section>
 
@@ -219,7 +225,10 @@ export default function ForParents() {
       <section className="py-12 px-4"><div className="container mx-auto max-w-6xl space-y-4"><h2 className="text-2xl font-bold">Поддержка семей, в том числе с детьми с РАС и ОВЗ</h2><p className="text-muted-foreground leading-relaxed">universum. помогает родителям и специалистам согласованно сопровождать ребёнка с расстройствами аутистического спектра (РАС) или ограниченными возможностями здоровья (ОВЗ): видеть историю работы, обсуждать рекомендации ППк и отслеживать развитие.</p><p className="text-sm text-muted-foreground">РАС и ОВЗ не означают одно и то же. Программу сопровождения определяют специалисты с учётом потребностей ребёнка и рекомендаций ПМПК. Платформа не ставит диагнозы и не заменяет медицинскую помощь.</p><Button asChild variant="outline"><Link to="/parent-test">Попробовать тест «Стиль моего родительства»</Link></Button></div></section>
       <section className="py-16 px-4 bg-muted/30">
         <div className="container mx-auto max-w-6xl">
-          <h2 className="text-2xl font-bold mb-8 text-center">Возможности личного кабинета</h2>
+          <div className="text-center mb-8">
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">Возможности личного кабинета</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">Всё необходимое для взаимодействия со специалистами и поддержки ребёнка дома — с понятными действиями на каждом этапе.</p>
+          </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature) => (
               <Card key={feature.title} className="relative overflow-hidden">
@@ -235,7 +244,15 @@ export default function ForParents() {
                   <CardTitle className="text-lg">{feature.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground">{feature.description}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{feature.description}</p>
+                  <ul className="mt-4 space-y-2">
+                    {feature.details.map((detail) => (
+                      <li key={detail} className="flex items-start gap-2 text-sm">
+                        <CheckCircle className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </CardContent>
               </Card>
             ))}

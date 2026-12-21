@@ -2,7 +2,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { LanguageToggle } from "@/components/ui/language-toggle";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { NavbarBackground } from "@/components/NavbarBackground";
@@ -101,6 +100,7 @@ export function PublicNavbar({
           </Link>
 
           <nav className="hidden lg:flex items-center gap-4 flex-1 justify-center">
+            {showHomeButton && <Button asChild variant="ghost" size="icon"><Link to="/" aria-label="На главную" title="На главную"><Home className="h-5 w-5" /></Link></Button>}
             <Link
               to="/for-organizations"
               className={`text-sm ${activePage === 'organizations' ? 'font-medium text-foreground' : 'text-muted-foreground hover:text-foreground'} transition-colors`}
@@ -141,10 +141,8 @@ export function PublicNavbar({
           </nav>
 
           <div className="hidden lg:flex items-center gap-2 ml-auto">
-            {showHomeButton && <Button asChild variant="ghost" size="icon"><Link to="/" aria-label="На главную" title="На главную"><Home className="h-5 w-5" /></Link></Button>}
             {cabinetPath === "/parent" ? <ParentNotificationsDialog onNavigate={tab => navigate(`/parent?tab=${encodeURIComponent(tab)}`)} /> : cabinetPath && <NotificationsDialog onNavigate={tab => navigate(tab === "profile" ? "/profile" : `/app?tab=${encodeURIComponent(tab)}`)} />}
             <LanguageToggle />
-            <ThemeToggle />
             {cabinetPath ? (
               <Link to={cabinetPath}>
                 <Button size="sm" className="gap-2">
@@ -164,7 +162,6 @@ export function PublicNavbar({
             {showHomeButton && <Button asChild variant="ghost" size="icon"><Link to="/" aria-label="На главную" title="На главную"><Home className="h-5 w-5" /></Link></Button>}
             {cabinetPath === "/parent" ? <ParentNotificationsDialog onNavigate={tab => navigate(`/parent?tab=${encodeURIComponent(tab)}`)} /> : cabinetPath && <NotificationsDialog onNavigate={tab => navigate(tab === "profile" ? "/profile" : `/app?tab=${encodeURIComponent(tab)}`)} />}
             <LanguageToggle />
-            <ThemeToggle />
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
                 <Button variant="outline" size="icon" aria-label={t('nav.menu')}>

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Brain, Heart, Hand, MessagesSquare, Users, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import image from "@/assets/development-clean.webp.asset.json";
+import image from "@/assets/development-blocks.webp.asset.json";
 import { projectAsset } from "@/lib/projectAsset";
 
 const blocks = [

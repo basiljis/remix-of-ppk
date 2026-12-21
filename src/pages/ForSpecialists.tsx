@@ -6,7 +6,7 @@ import LandingFooter from "@/components/LandingFooter";
 import { PublicNavbar } from "@/components/PublicNavbar";
 import { useSeoMeta } from "@/hooks/useSeoMeta";
 import { formatFreeYearDeadline, isFreeYearPromoActive } from "@/lib/promo";
-import specialistImage from "@/assets/specialist-clean.webp.asset.json";
+import specialistImage from "@/assets/specialist-work.webp.asset.json";
 import { projectAsset } from "@/lib/projectAsset";
 import { 
   GraduationCap, ClipboardList, Calendar, FileText, 
@@ -18,44 +18,52 @@ const features = [
   {
     icon: ClipboardList,
     title: "Протоколы ППк",
-    description: "Создавайте протоколы психолого-педагогического консилиума за минуты. Автоматическое формирование заключений по чек-листам."
+    description: "Оформляйте работу консилиума в единой структуре и сохраняйте результаты в карте ребёнка.",
+    details: ["Чек-листы и формирование заключения", "Рекомендации участников консилиума", "История протоколов и печать документов"]
   },
   {
     icon: Calendar,
     title: "Личное расписание",
-    description: "Управляйте своим графиком занятий. Индивидуальные и групповые сессии, учёт посещаемости."
+    description: "Планируйте индивидуальную и групповую работу без отдельных таблиц и бумажных журналов.",
+    details: ["Индивидуальные и групповые занятия", "Отметки о посещаемости", "Связь занятия с картой ребёнка"]
   },
   {
     icon: FileText,
     title: "Карты детей",
-    description: "Ведите историю развития каждого ребёнка. Все протоколы, рекомендации и динамика в одном месте."
+    description: "Собирайте всю историю сопровождения в одном месте, чтобы видеть не отдельные документы, а развитие ребёнка.",
+    details: ["Диагностики, протоколы и рекомендации", "Динамика по пяти блокам развития", "Доступ только участникам сопровождения"]
   },
   {
     icon: Target,
     title: "Направления работы",
-    description: "Укажите свои специализации (речь, когнитивное развитие, поведение и др.) — родители найдут вас по нужному направлению.",
+    description: "Покажите, с какими запросами вы работаете, чтобы родителям было проще найти подходящего специалиста.",
+    details: ["Речь, интеллект и моторика", "Эмоции, поведение и социализация", "Поиск по специализации в каталоге"],
     isNew: true
   },
   {
     icon: Users,
     title: "Публичный профиль",
-    description: "Персональная страница с описанием, образованием и стоимостью услуг. Форматирование текста и множественные записи образования.",
+    description: "Создайте понятную страницу специалиста для родителей и организаций.",
+    details: ["Описание, образование и опыт", "Направления работы и стоимость", "Переход к записи на консультацию"],
     isNew: true
   },
   {
     icon: BarChart3,
     title: "Статистика и KPI",
-    description: "Отслеживайте свою нагрузку, количество занятий и эффективность. Готовые отчёты за любой период."
+    description: "Оценивайте загрузку и ход работы по понятным показателям за выбранный период.",
+    details: ["Количество и посещаемость занятий", "Нагрузка по дням и периодам", "Сводные данные для отчётности"]
   },
   {
     icon: BookOpen,
     title: "Инструкции и НПБ",
-    description: "Методические материалы, нормативные документы и бизнес-процессы прямо в системе."
+    description: "Находите рабочие материалы и нормативные документы, не покидая платформу.",
+    details: ["Поиск по нормативной базе", "Практические руководства и статьи", "Печать и сохранение материалов"]
   },
   {
     icon: Target,
     title: "Рекомендации по результатам",
-    description: "Система автоматически подбирает вас как специалиста родителям на основе выявленных проблем ребёнка.",
+    description: "Помогайте родителям перейти от результатов наблюдения к выбору специалиста нужного профиля.",
+    details: ["Связь запроса с направлением работы", "Переход к профилю специалиста", "Родитель сам выбирает, кому обратиться"],
     isNew: true
   }
 ];
@@ -186,7 +194,6 @@ export default function ForSpecialists() {
             </Link>
           </div>
           <img src={projectAsset(specialistImage)} alt="Педагог: диагностика, протоколы ППк, планы развития, динамика и отчёты" width="1360" height="768" className="mx-auto mt-6 w-full max-w-3xl h-auto" />
-          <p className="mt-4 text-center text-muted-foreground">Диагностика и протоколы ППк, индивидуальные планы развития, наблюдение за динамикой и отчёты — в одном кабинете специалиста.</p>
         </div>
       </section>
 
@@ -219,8 +226,11 @@ export default function ForSpecialists() {
       {/* Features */}
       <section className="py-16 px-4 bg-muted/30">
         <div className="container mx-auto max-w-6xl">
-          <h2 className="text-2xl font-bold mb-8 text-center">Инструменты специалиста</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">Инструменты специалиста</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">От первой встречи с семьёй до отчёта о динамике — каждый блок связан с картой ребёнка и ежедневной работой педагога.</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
             {features.map((feature) => (
               <Card key={feature.title} className="relative overflow-hidden">
                 {(feature as any).isNew && (
@@ -235,7 +245,15 @@ export default function ForSpecialists() {
                   <CardTitle className="text-lg">{feature.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground">{feature.description}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{feature.description}</p>
+                  <ul className="mt-4 space-y-2">
+                    {feature.details.map((detail) => (
+                      <li key={detail} className="flex items-start gap-2 text-sm">
+                        <CheckCircle className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </CardContent>
               </Card>
             ))}
