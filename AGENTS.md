@@ -5,3 +5,4 @@
 - Docker production builds prerender the shared public React pages without a browser; fail incomplete releases and cap pages so public content and metadata stay consistent.
 - Self-hosted production uses the environment-configured API proxy; preserve the single client and preview session broker.
 - Build-time prerender and sitemap reads use SUPABASE_BUILD_URL, never the browser API proxy; prerender emits the production sitemap only after every page succeeds.
+- Docker prerender builds use Node.js 22 or newer because the installed Supabase Realtime client requires native WebSocket during module initialization.
