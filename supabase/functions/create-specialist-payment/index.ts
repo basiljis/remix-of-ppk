@@ -93,7 +93,7 @@ serve(async (req: Request) => {
     const idempotenceKey = crypto.randomUUID();
     const auth = btoa(`${paymentSettings.yukassa_shop_id}:${paymentSettings.yukassa_secret_key}`);
 
-    const returnUrl = `https://ppk.lovable.app/?payment=success&session=${sessionId}`;
+    const returnUrl = `https://unvrsm.ru/?payment=success&session=${sessionId}`;
 
     const paymentData = {
       amount: {

@@ -174,7 +174,7 @@ serve(async (req) => {
         </div>
 
         <p style="margin-top: 24px;">
-          <a href="https://ppk.lovable.app" style="display: inline-block; background-color: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">
+          <a href="https://unvrsm.ru" style="display: inline-block; background-color: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">
             Войти в систему
           </a>
         </p>

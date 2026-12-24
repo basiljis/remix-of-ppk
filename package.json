@@ -9,7 +9,10 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "predev": "tsx scripts/generate-sitemap.ts"
+    "predev": "tsx scripts/generate-sitemap.ts",
+    "test": "tsx --test scripts/*.test.ts src/lib/*.test.ts src/data/*.test.ts",
+    "build:check": "npm run test && npm run build",
+    "smoke:production": "tsx scripts/smoke-production.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

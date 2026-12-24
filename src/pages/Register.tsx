@@ -47,6 +47,7 @@ export default function Register() {
     description:
       "Выберите роль: родитель, педагог или организация. universum. — экосистема поддержки развития детей для школ, центров и семей.",
     canonical: "https://unvrsm.ru/register",
+    noIndex: true,
   });
 
   return (

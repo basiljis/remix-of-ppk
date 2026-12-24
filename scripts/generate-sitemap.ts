@@ -5,32 +5,29 @@
  * Production-карту создаёт scripts/prerender.ts после успешного рендера всех страниц.
  */
 import { resolve } from "path";
+import { loadEnv } from "vite";
 import { legalSections, getLegalDocumentPath } from "../src/data/legalSections";
 import { getBuildSupabaseUrl } from "./build-api";
 import { fetchWithRetries, writeSitemapWhenAvailable } from "./sitemap-fetch";
 
 const BASE_URL = "https://unvrsm.ru";
-const LANGS = ["ru", "en", "zh"] as const;
 
 const SUPABASE_URL = getBuildSupabaseUrl();
-const SUPABASE_KEY =
-  process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im94eWptZXNsbm1oZXdscGd6bG1mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQzMjE2MjEsImV4cCI6MjA2OTg5NzYyMX0.zqNt8Zj0ktRLY1HBKelEYJ0gXaLkyIc4l6PAwMod7Co";
+const env = { ...loadEnv("development", process.cwd(), ""), ...process.env };
+const SUPABASE_KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 type Entry = {
   path: string;
   changefreq?: string;
   priority?: string;
   lastmod?: string;
-  /** Страница переведена и имеет /en и /zh версии */
-  localized?: boolean;
 };
 
 const staticEntries: Entry[] = [
-  { path: "/", changefreq: "weekly", priority: "1.0", localized: true },
-  { path: "/about", changefreq: "monthly", priority: "0.9", localized: true },
-  { path: "/features", changefreq: "monthly", priority: "0.9", localized: true },
-  { path: "/pricing", changefreq: "monthly", priority: "0.8", localized: true },
+  { path: "/", changefreq: "weekly", priority: "1.0" },
+  { path: "/about", changefreq: "monthly", priority: "0.9" },
+  { path: "/features", changefreq: "monthly", priority: "0.9" },
+  { path: "/pricing", changefreq: "monthly", priority: "0.8" },
   { path: "/for-specialists", changefreq: "monthly", priority: "0.9" },
   { path: "/for-organizations", changefreq: "monthly", priority: "0.9" },
   { path: "/for-parents", changefreq: "monthly", priority: "0.9" },
@@ -71,38 +68,22 @@ async function fetchPosts(): Promise<Entry[] | null> {
       }));
 }
 
-function localizedPath(lang: string, path: string) {
-  if (lang === "ru") return path === "/" ? "/" : path;
-  return path === "/" ? `/${lang}/` : `/${lang}${path}`;
-}
-
 function renderUrl(e: Entry) {
-  const lines: string[] = [];
-  const variants = e.localized ? LANGS : (["ru"] as const);
-  for (const lang of variants) {
-    lines.push("  <url>");
-    lines.push(`    <loc>${BASE_URL}${localizedPath(lang, e.path)}</loc>`);
-    if (e.localized) {
-      for (const alt of LANGS) {
-        lines.push(
-          `    <xhtml:link rel="alternate" hreflang="${alt}" href="${BASE_URL}${localizedPath(alt, e.path)}"/>`
-        );
-      }
-    }
-    if (e.lastmod) lines.push(`    <lastmod>${e.lastmod}</lastmod>`);
-    if (e.changefreq) lines.push(`    <changefreq>${e.changefreq}</changefreq>`);
-    if (e.priority) lines.push(`    <priority>${e.priority}</priority>`);
-    lines.push("  </url>");
-  }
+  // Языковых версий страниц пока нет, поэтому в карте только русские адреса без hreflang.
+  const lines = ["  <url>", `    <loc>${BASE_URL}${e.path}</loc>`];
+  if (e.lastmod) lines.push(`    <lastmod>${e.lastmod}</lastmod>`);
+  if (e.changefreq) lines.push(`    <changefreq>${e.changefreq}</changefreq>`);
+  if (e.priority) lines.push(`    <priority>${e.priority}</priority>`);
+  lines.push("  </url>");
   return lines.join("\n");
 }
 
-const posts = await fetchPosts();
+const posts = SUPABASE_KEY ? await fetchPosts() : null;
 const entries = [...staticEntries, ...(posts || [])];
 
 const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ...entries.map(renderUrl),
   "</urlset>",
 ].join("\n");

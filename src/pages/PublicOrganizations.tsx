@@ -403,7 +403,7 @@ export default function PublicOrganizations() {
     description: seoDescription,
     canonical: slug ? `/o/${slug}` : "/organizations",
     ogImage: slug && singleOrganization?.logo_url ? singleOrganization.logo_url : undefined,
-    noIndex: slug ? !singleOrganization : false,
+    noIndex: true, // каталоги закрыты от поиска до готовых страниц профилей
     jsonLd: slug && singleOrganization
       ? {
           "@context": "https://schema.org",

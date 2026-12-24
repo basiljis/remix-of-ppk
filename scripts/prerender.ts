@@ -1,10 +1,11 @@
 import { createServer, loadEnv } from "vite";
 import { parseHTML } from "linkedom";
-import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { getBuildSupabaseUrl } from "./build-api";
 import { fetchWithRetries } from "./sitemap-fetch";
 import { publicPaths } from "./public-pages";
+import { checkClosedPage, checkIndexablePage } from "./site-checks";
 import type { BlogPost } from "../src/types/blog";
 import type { SeoMeta } from "../src/hooks/useSeoMeta";
 
@@ -49,8 +50,25 @@ try {
     document.getElementById("preloader")?.remove();
     rendered.push({ path, html: document.toString(), modified: posts.find(post => `/blog/${post.slug}` === path)?.updated_at });
   }
+  // Каждая запись карты сайта обязана быть индексируемой страницей с собственным canonical.
+  const invalid = rendered.flatMap(page => checkIndexablePage(page.html, `${origin}${page.path}`).map(error => `${page.path}: ${error}`));
+  if (invalid.length) throw new Error(`Карта сайта не прошла проверку, выпуск остановлен:\n${invalid.join("\n")}`);
+  // Кабинеты и каталоги получают шаблон без данных для поисковой выдачи.
+  const closedShell = (title: string, description: string, robots: string) => {
+    const { document } = parseHTML(template);
+    document.querySelectorAll('title,meta[name="description"],meta[name="robots"],meta[name="keywords"],meta[property^="og:"],meta[property^="article:"],meta[name^="twitter:"],link[rel="canonical"],link[hreflang],script[type="application/ld+json"]').forEach(node => node.remove());
+    const titleNode = document.createElement("title"); titleNode.textContent = title; document.head.appendChild(titleNode);
+    for (const [name, content] of [["description", description], ["robots", robots]]) { const node = document.createElement("meta"); node.setAttribute("name", name); node.setAttribute("content", content); document.head.appendChild(node); }
+    const html = document.toString();
+    const errors = checkClosedPage(html);
+    if (errors.length) throw new Error(`Служебный шаблон «${title}»: ${errors.join("; ")}`);
+    return html;
+  };
+  const appShell = closedShell("Личный кабинет — universum.", "Вход и личный кабинет платформы universum.", "noindex, nofollow");
+  const catalogShell = closedShell("Каталог — universum.", "Каталог специалистов и организаций платформы universum.", "noindex, follow");
   // Write only after every public route has rendered successfully.
-  copyFileSync(templatePath, resolve(output, "app-shell.html"));
+  writeFileSync(resolve(output, "app-shell.html"), appShell);
+  writeFileSync(resolve(output, "catalog-shell.html"), catalogShell);
   for (const page of rendered) { const destination = resolve(output, `.${page.path === "/" ? "" : page.path}/index.html`); mkdirSync(dirname(destination), { recursive: true }); writeFileSync(destination, page.html); }
   const xmlEscape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rendered.map(page => `  <url><loc>${xmlEscape(origin + page.path)}</loc>${page.modified ? `<lastmod>${xmlEscape(page.modified)}</lastmod>` : ""}</url>`).join("\n") + "\n</urlset>\n";
