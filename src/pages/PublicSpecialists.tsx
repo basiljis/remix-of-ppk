@@ -15,6 +15,7 @@ import { ParentAuthModal } from "@/components/ParentAuthModal";
 import { PublicNavbar, SearchNavBar } from "@/components/PublicNavbar";
 import { Heart, Search, User, MapPin, Briefcase, GraduationCap, CalendarCheck, ArrowLeft, Loader2, Building2, Wallet, Clock, MapPinned, Globe, Monitor } from "lucide-react";
 import { MOSCOW_DISTRICTS } from "@/constants/moscowDistricts";
+import { useSeoMeta } from "@/hooks/useSeoMeta";
 import { useAuth } from "@/hooks/useAuth";
 
 // Specialist positions that should be shown in public filter
@@ -59,6 +60,7 @@ interface PublicProfile {
 export default function PublicSpecialists() {
   const navigate = useNavigate();
   const { user } = useAuth();
+  useSeoMeta({ title: "Каталог специалистов — universum.", description: "Психологи, логопеды, дефектологи и другие специалисты для развития ребёнка. Найдите специалиста и запишитесь на консультацию.", canonical: "/specialists" });
   const [searchQuery, setSearchQuery] = useState("");
   const [workFormat, setWorkFormat] = useState<"online" | "offline">("offline");
   const [selectedRegion, setSelectedRegion] = useState<string>(MOSCOW_REGION_ID);

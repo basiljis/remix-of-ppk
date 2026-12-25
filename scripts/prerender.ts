@@ -6,6 +6,7 @@ import { getBuildSupabaseUrl } from "./build-api";
 import { fetchWithRetries } from "./sitemap-fetch";
 import { publicPaths } from "./public-pages";
 import { checkClosedPage, checkIndexablePage } from "./site-checks";
+import { catalogPaths, type PublicCatalogData, type PublicCatalogRecord } from "./public-catalog";
 import type { BlogPost } from "../src/types/blog";
 import type { SeoMeta } from "../src/hooks/useSeoMeta";
 
@@ -27,19 +28,35 @@ for (let offset = 0; ; offset += 1000) {
   publicPaths(posts.map(post => post.slug));
   if (data.length < 1000) break;
 }
-const paths = publicPaths(posts.map(post => post.slug));
+// Anonymous requests use the same publication filters and field allowlist as the public UI.
+async function fetchCatalog(table: string, select: string, filters: string): Promise<PublicCatalogRecord[]> {
+  const rows: PublicCatalogRecord[] = [];
+  for (let offset = 0; ; offset += 1000) {
+    const data = await fetchWithRetries(`${url}/rest/v1/${table}?select=${encodeURIComponent(select)}&${filters}&order=id.asc&limit=1000&offset=${offset}`, { apikey: key, Authorization: `Bearer ${key}` });
+    if (data === null) throw new Error(`Каталог ${table} недоступен: неполный выпуск остановлен.`);
+    rows.push(...data as PublicCatalogRecord[]);
+    publicPaths(posts.map(post => post.slug), 2000, rows.filter(row => row.public_slug).map(row => `/${table === "profiles" ? "s" : "o"}/${row.public_slug}`));
+    if (data.length < 1000) return rows;
+  }
+}
+const catalog: PublicCatalogData = {
+  specialists: await fetchCatalog("profiles", "id,full_name,public_bio,public_photo_url,public_slug,work_experience,education,education_entries,achievements,certificate_images,specializations,work_directions,is_private_practice,show_pricing,consultation_price,consultation_duration,session_packages,work_format,work_district,position_id,organization_id,position:positions(id,name),organization:organizations(id,name,district,public_slug)", "is_published=eq.true&is_blocked=eq.false"),
+  organizations: await fetchCatalog("organizations", "id,name,full_name,public_description,public_slug,logo_url,district,address,phone,email,website,type,metro_station,region_id", "is_published=eq.true&is_archived=eq.false"),
+};
+const paths = publicPaths(posts.map(post => post.slug), 2000, catalogPaths(catalog));
 const server = await createServer({ configFile: resolve("vite.config.ts"), mode: "production", server: { middlewareMode: true }, appType: "custom" });
 try {
-  const { renderPublicPage } = await server.ssrLoadModule("/src/prerender.tsx") as { renderPublicPage: (path: string, posts: BlogPost[]) => Promise<{ html: string; meta: SeoMeta }> };
+  const { renderPublicPage } = await server.ssrLoadModule("/src/prerender.tsx") as { renderPublicPage: (path: string, posts: BlogPost[], catalog: PublicCatalogData) => Promise<{ html: string; meta: SeoMeta }> };
   const rendered: { path: string; html: string; modified?: string }[] = [];
   for (const path of paths) {
-    const page = await renderPublicPage(path, posts);
+    const page = await renderPublicPage(path, posts, catalog);
     const { document } = parseHTML(template);
     document.documentElement.setAttribute("lang", "ru");
     document.querySelectorAll('title,meta[name="description"],meta[name="robots"],meta[name="keywords"],meta[property^="og:"],meta[property^="article:"],meta[name^="twitter:"],link[rel="canonical"],link[hreflang],script[type="application/ld+json"]').forEach(node => node.remove());
     const title = document.createElement("title"); title.textContent = page.meta.title; document.head.appendChild(title);
     const tag = (attr: "name" | "property", name: string, content: string) => { const node = document.createElement("meta"); node.setAttribute(attr, name); node.setAttribute("content", content); document.head.appendChild(node); };
     const canonical = `${origin}${path}`;
+    if (page.meta.noIndex) throw new Error(`Неиндексируемая страница в карте: ${path}`);
     tag("name", "description", page.meta.description); tag("name", "robots", "index, follow");
     for (const [name, content] of Object.entries({ "og:title": page.meta.ogTitle || page.meta.title, "og:description": page.meta.ogDescription || page.meta.description, "og:url": canonical, "og:type": page.meta.ogType || "website", "og:site_name": "universum.", "og:locale": "ru_RU", "og:image": page.meta.ogImage || `${origin}/og-image.png` })) tag("property", name, content);
     tag("name", "twitter:card", "summary_large_image"); tag("name", "twitter:title", page.meta.ogTitle || page.meta.title); tag("name", "twitter:description", page.meta.ogDescription || page.meta.description); tag("name", "twitter:image", page.meta.ogImage || `${origin}/og-image.png`);
@@ -53,7 +70,7 @@ try {
   // Каждая запись карты сайта обязана быть индексируемой страницей с собственным canonical.
   const invalid = rendered.flatMap(page => checkIndexablePage(page.html, `${origin}${page.path}`).map(error => `${page.path}: ${error}`));
   if (invalid.length) throw new Error(`Карта сайта не прошла проверку, выпуск остановлен:\n${invalid.join("\n")}`);
-  // Кабинеты и каталоги получают шаблон без данных для поисковой выдачи.
+  // Кабинеты получают шаблон без данных для поисковой выдачи.
   const closedShell = (title: string, description: string, robots: string) => {
     const { document } = parseHTML(template);
     document.querySelectorAll('title,meta[name="description"],meta[name="robots"],meta[name="keywords"],meta[property^="og:"],meta[property^="article:"],meta[name^="twitter:"],link[rel="canonical"],link[hreflang],script[type="application/ld+json"]').forEach(node => node.remove());
@@ -65,10 +82,8 @@ try {
     return html;
   };
   const appShell = closedShell("Личный кабинет — universum.", "Вход и личный кабинет платформы universum.", "noindex, nofollow");
-  const catalogShell = closedShell("Каталог — universum.", "Каталог специалистов и организаций платформы universum.", "noindex, follow");
   // Write only after every public route has rendered successfully.
   writeFileSync(resolve(output, "app-shell.html"), appShell);
-  writeFileSync(resolve(output, "catalog-shell.html"), catalogShell);
   for (const page of rendered) { const destination = resolve(output, `.${page.path === "/" ? "" : page.path}/index.html`); mkdirSync(dirname(destination), { recursive: true }); writeFileSync(destination, page.html); }
   const xmlEscape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rendered.map(page => `  <url><loc>${xmlEscape(origin + page.path)}</loc>${page.modified ? `<lastmod>${xmlEscape(page.modified)}</lastmod>` : ""}</url>`).join("\n") + "\n</urlset>\n";

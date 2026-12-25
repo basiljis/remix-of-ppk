@@ -16,11 +16,16 @@ test("страница карты сайта: чужой canonical, noindex, п�
   assert.match(checkIndexablePage(page(good + '<link rel="alternate" hreflang="en" href="https://unvrsm.ru/en/about">'), "https://unvrsm.ru/about").join(), /hreflang/);
   assert.match(checkIndexablePage(page(good.replace("О платформе", "Страница не найдена")), "https://unvrsm.ru/about").join(), /404/);
 });
-test("кабинеты и каталоги: нужен noindex и не должно быть canonical", () => {
+test("кабинеты: нужен noindex и не должно быть canonical", () => {
   assert.deepEqual(checkClosedPage(page('<title>Вход</title><meta name="robots" content="noindex, nofollow">')), []);
   assert.match(checkClosedPage(page(good)).join(), /noindex/);
   assert.match(checkClosedPage(page('<meta name="robots" content="noindex"><link rel="canonical" href="https://unvrsm.ru/">')).join(), /canonical/);
 });
 test("адреса читаются из карты сайта", () => {
   assert.deepEqual(sitemapUrls("<urlset><url><loc>https://unvrsm.ru/</loc></url><url><loc> https://unvrsm.ru/blog </loc></url></urlset>"), ["https://unvrsm.ru/", "https://unvrsm.ru/blog"]);
+});
+
+test("карта не принимает HTML вместо XML и повторяющиеся адреса", () => {
+  assert.throws(() => sitemapUrls("<html><body>502</body></html>"), /urlset/);
+  assert.throws(() => sitemapUrls("<urlset><url><loc>https://unvrsm.ru/</loc></url><url><loc>https://unvrsm.ru/</loc></url></urlset>"), /повторяющиеся/);
 });

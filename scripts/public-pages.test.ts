@@ -14,3 +14,9 @@ test("лимит страниц не допускает безграничной
   assert.throws(() => publicPaths(["post"], 2), /Сборка остановлена/);
   assert.throws(() => publicPaths(["..\/private"]), /Недопустимый адрес/);
 });
+test("каталоги и опубликованные профили включаются в карту, неверные slug запрещены", () => {
+  const paths = publicPaths([], 2000, ["/s/public-specialist", "/o/public-org"]);
+  assert.ok(paths.includes("/specialists")); assert.ok(paths.includes("/organizations"));
+  assert.ok(paths.includes("/s/public-specialist")); assert.ok(paths.includes("/o/public-org"));
+  assert.throws(() => publicPaths([], 2000, ["/s/../private"]), /Недопустимый адрес/);
+});

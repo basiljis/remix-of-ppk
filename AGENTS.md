@@ -6,3 +6,5 @@
 - Self-hosted production uses the environment-configured API proxy; preserve the single client and preview session broker.
 - Build-time prerender and sitemap reads use SUPABASE_BUILD_URL, never the browser API proxy; prerender emits the production sitemap only after every page succeeds.
 - Docker prerender builds use Node.js 22 or newer because the installed Supabase Realtime client requires native WebSocket during module initialization.
+
+- Prerender public catalogs and profiles using anonymous publication-filtered data at each deployment; serve missing profiles as HTTP 404 so private records never become searchable.

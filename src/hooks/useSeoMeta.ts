@@ -126,14 +126,14 @@ export function useSeoMeta({
     setMeta("name", "twitter:image", resolvedOgImage);
     setMeta("name", "twitter:image:alt", title);
 
-    // Canonical
-    let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonicalEl) {
-      canonicalEl = document.createElement("link");
+    // Неиндексируемым страницам не нужен canonical публичной страницы.
+    document.querySelectorAll('link[rel="canonical"]').forEach(el => el.remove());
+    if (!noIndex) {
+      const canonicalEl = document.createElement("link");
       canonicalEl.setAttribute("rel", "canonical");
+      canonicalEl.setAttribute("href", resolvedUrl);
       document.head.appendChild(canonicalEl);
     }
-    canonicalEl.setAttribute("href", resolvedUrl);
 
     // Языковых версий страниц пока нет: ссылки hreflang не публикуем и убираем устаревшие.
     document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => el.remove());

@@ -152,7 +152,7 @@ export default function SpecialistDetail() {
     description: seoDescription,
     canonical: slug ? `/s/${slug}` : "/specialists",
     ogImage: specialist?.public_photo_url || undefined,
-    noIndex: true, // каталоги закрыты от поиска до готовых страниц профилей
+    noIndex: !specialist,
     jsonLd: specialist
       ? {
           "@context": "https://schema.org",

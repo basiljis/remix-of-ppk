@@ -28,18 +28,30 @@ import ParentTestDemo from "@/pages/ParentTestDemo";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import Installation from "@/pages/Installation";
 import Registry from "@/pages/Registry";
+import PublicSpecialists from "@/pages/PublicSpecialists";
+import PublicOrganizations from "@/pages/PublicOrganizations";
+import SpecialistDetail from "@/pages/SpecialistDetail";
+import type { PublicCatalogData } from "../scripts/public-catalog";
 import type { BlogPost as Post } from "@/types/blog";
 import type { SeoMeta } from "@/hooks/useSeoMeta";
 
-export async function renderPublicPage(path: string, posts: Post[]) {
+export async function renderPublicPage(path: string, posts: Post[], catalog: PublicCatalogData) {
   await i18n.changeLanguage("ru");
   const collector: { meta?: SeoMeta } = {};
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  queryClient.setQueryData(["public-specialists"], catalog.specialists);
+  queryClient.setQueryData(["public-organizations"], catalog.organizations.map(org => ({ ...org, employees_count: catalog.specialists.filter(row => row.organization_id === org.id).length })));
+  if (path.startsWith("/s/")) queryClient.setQueryData(["specialist-detail", path.slice(3)], catalog.specialists.find(row => row.public_slug === path.slice(3)) || null);
+  if (path.startsWith("/o/")) queryClient.setQueryData(["public-organization-slug", path.slice(3)], catalog.organizations.find(row => row.public_slug === path.slice(3)) || null);
   const html = renderToString(<PrerenderContext.Provider value={collector}><QueryClientProvider client={queryClient}><TooltipProvider><StaticRouter location={path}><Routes>
     <Route path="/" element={<Home />} />
     <Route path="/for-specialists" element={<ForSpecialists />} />
     <Route path="/for-organizations" element={<ForOrganizations />} />
     <Route path="/for-parents" element={<ForParents />} />
+    <Route path="/specialists" element={<PublicSpecialists />} />
+    <Route path="/organizations" element={<PublicOrganizations />} />
+    <Route path="/s/:slug" element={<SpecialistDetail />} />
+    <Route path="/o/:slug" element={<PublicOrganizations />} />
     <Route path="/pricing" element={<Pricing />} />
     <Route path="/about" element={<About />} />
     <Route path="/features" element={<Features />} />

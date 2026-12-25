@@ -1,4 +1,4 @@
-import { parseHTML } from "linkedom";
+import { DOMParser, parseHTML } from "linkedom";
 
 /** Заголовки и теги, без которых страницу нельзя отдавать в карту сайта. */
 export function checkIndexablePage(html: string, url: string): string[] {
@@ -29,5 +29,10 @@ export function checkClosedPage(html: string): string[] {
 }
 
 export function sitemapUrls(xml: string): string[] {
-  return [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map(match => match[1].replace(/&amp;/g, "&"));
+  const document = new DOMParser().parseFromString(xml, "text/xml");
+  if (document.documentElement?.localName !== "urlset") throw new Error("Ожидалась XML-карта сайта urlset");
+  const urls = [...document.querySelectorAll("url > loc")].map(node => node.textContent.trim());
+  if (urls.some(url => !/^https?:\/\//.test(url))) throw new Error("Карта содержит недопустимый URL");
+  if (new Set(urls).size !== urls.length) throw new Error("Карта содержит повторяющиеся URL");
+  return urls;
 }
